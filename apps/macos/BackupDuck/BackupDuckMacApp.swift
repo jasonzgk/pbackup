@@ -59,6 +59,7 @@ struct MacWorkspace: View {
   @State private var dropNotice: String?
   @State private var dropNoticeTask: Task<Void, Never>?
   @State private var dropPreparingCount = 0
+  @State private var sidebarFoldersDropTargeted = false
   @State private var showingCompressionFailures = false
   @StateObject private var backupAction = SelectionBackupAction()
   @StateObject private var gridToolbar = MacGridToolbarState()
@@ -222,7 +223,7 @@ struct MacWorkspace: View {
 
   @ViewBuilder private var dropOverlay: some View {
     ZStack {
-      if isDropTargeted {
+      if isDropTargeted && !sidebarFoldersDropTargeted {
         ZStack {
           Rectangle()
             .fill(.ultraThinMaterial)
@@ -454,6 +455,9 @@ struct MacWorkspace: View {
           DisclosureGroup(isExpanded: $foldersExpanded) {
             ForEach(folders.sources) { source in
               Label(folders.displayName(source), systemImage: "folder")
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .contentShape(Rectangle())
+                .help(folders.fullPath(source))
                 .tag(MacSidebarLocation.folder(source.id))
                 .accessibilityIdentifier("folders.sidebar." + source.id)
             }
@@ -473,6 +477,11 @@ struct MacWorkspace: View {
             }.accessibilityElement(children: .contain)
               .accessibilityIdentifier("folders.sidebar.root")
           }.tag(MacSidebarLocation.page(.sources))
+          .listRowBackground(sidebarFoldersDropHighlight)
+          // Dropping folders here adds them as watched folders. This drop
+          // target sits inside the window-level one-off drop target, so it
+          // receives drops over the Folders section first.
+          .onDrop(of: [.fileURL], isTargeted: $sidebarFoldersDropTargeted, perform: handleSidebarFolderDrop)
         }
         Section("mac_section_backup") {
           sidebarRow(.backup, title: "mac_nav_overview")
@@ -484,6 +493,88 @@ struct MacWorkspace: View {
     }.background(MacSidebarHover { sidebarHovered = $0 })
       .navigationSplitViewColumnWidth(min: 220, ideal: 220, max: 300)
   }
+  @ViewBuilder private var sidebarFoldersDropHighlight: some View {
+    if sidebarFoldersDropTargeted {
+      RoundedRectangle(cornerRadius: 6, style: .continuous)
+        .fill(DuckRole.accent.opacity(0.12))
+        .overlay(RoundedRectangle(cornerRadius: 6, style: .continuous)
+          .strokeBorder(DuckRole.accent.opacity(0.7), lineWidth: 1.5))
+        .overlay(alignment: .trailing) {
+          Text("Drop to add")
+            .font(.caption.weight(.medium))
+            .foregroundStyle(DuckRole.accent)
+            .padding(.trailing, 6)
+        }
+        .padding(.horizontal, 4)
+        .allowsHitTesting(false)
+    }
+  }
+
+  private func handleSidebarFolderDrop(_ providers: [NSItemProvider]) -> Bool {
+    let fileProviders = providers.filter { $0.hasItemConformingToTypeIdentifier(UTType.fileURL.identifier) }
+    guard !fileProviders.isEmpty else { return false }
+    Task {
+      let urls = await Self.extractDroppedFileURLs(fileProviders)
+      await addDroppedWatchedFolders(urls)
+    }
+    return true
+  }
+
+  private static func isDroppedDirectory(_ url: URL) -> Bool {
+    let resolved = url.resolvingSymlinksInPath()
+    if let isDirectory = try? resolved.resourceValues(forKeys: [.isDirectoryKey]).isDirectory { return isDirectory }
+    var isDirectory: ObjCBool = false
+    return FileManager.default.fileExists(atPath: resolved.path, isDirectory: &isDirectory) && isDirectory.boolValue
+  }
+
+  private func addDroppedWatchedFolders(_ urls: [URL]) async {
+    let directories = urls.filter(Self.isDroppedDirectory)
+    guard !directories.isEmpty else {
+      showDropNotice(urls.isEmpty ? "Couldn't read the dropped items" : "Drop a folder to add it")
+      return
+    }
+    guard model.ready, folders.loaded, !folders.loadFailed, !folders.isPreview else {
+      showDropNotice("Folders aren't ready yet", autoDismissAfter: 4.0)
+      return
+    }
+    var watched = Set(folders.sources.map { source in
+      (folders.sourceURL(source)?.path ?? source.lastKnownPath ?? "").asCanonicalFolderPath
+    })
+    var added: [String] = []
+    var skippedExisting = 0
+    var failed: String?
+    for url in directories {
+      let canonical = url.path.asCanonicalFolderPath
+      if watched.contains(canonical) { skippedExisting += 1; continue }
+      let previous = Set(folders.sources.map(\.id))
+      do {
+        // Same defaults as the Add Folder sheet: include existing files.
+        try await folders.add(url, automatic: model.autoBackup, existing: true)
+        watched.insert(canonical)
+        if let source = folders.sources.first(where: { !previous.contains($0.id) }) { added.append(source.id) }
+      } catch is FolderOverlapError {
+        skippedExisting += 1
+      } catch {
+        failed = error.localizedDescription
+      }
+    }
+    if let last = added.last {
+      foldersExpanded = true
+      folderBrowser.scope = .folder(last)
+      destination = .sources
+    }
+    if let failed, added.isEmpty {
+      showDropNotice("Couldn't add folder: " + failed, autoDismissAfter: 4.5)
+    } else if added.isEmpty {
+      showDropNotice(skippedExisting == 1 ? "Folder already added" : "Folders already added")
+    } else {
+      var text = added.count == 1 ? "Added 1 folder" : "Added \(added.count) folders"
+      if skippedExisting > 0 { text += "; \(skippedExisting) already added" }
+      if failed != nil { text += "; some couldn't be added" }
+      showDropNotice(text)
+    }
+  }
+
   private var sidebarSelection: Binding<MacSidebarLocation?> {
     Binding(get: {
       guard destination == .sources else { return .page(destination) }
@@ -1107,5 +1198,15 @@ private struct CompressionFailuresSheet: View {
     }
     .padding(18)
     .frame(width: 640)
+  }
+}
+
+private extension String {
+  /// Canonical path for comparing dropped folders with watched folders.
+  var asCanonicalFolderPath: String {
+    guard !isEmpty else { return self }
+    var path = URL(fileURLWithPath: self).resolvingSymlinksInPath().standardizedFileURL.path
+    while path.count > 1, path.hasSuffix("/") { path.removeLast() }
+    return path
   }
 }

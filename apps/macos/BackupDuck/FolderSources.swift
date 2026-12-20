@@ -361,6 +361,10 @@ struct FolderDeliveryProgress: Decodable, Equatable {
     guard let url = sourceURL(source) else { return source.name }
     return url.lastPathComponent
   }
+  /// Exact full filesystem path, for hover tooltips (e.g. /Volumes/EOS_DIGITAL/DCIM).
+  func fullPath(_ source: FolderSource) -> String {
+    sourceURL(source)?.path ?? source.lastKnownPath ?? source.name
+  }
   func displayPath(_ source: FolderSource) -> String {
     let path = sourceURL(source)?.path ?? source.lastKnownPath ?? source.name
     return (path as NSString).abbreviatingWithTildeInPath

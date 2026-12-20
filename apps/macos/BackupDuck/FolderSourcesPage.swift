@@ -308,6 +308,7 @@ struct FolderIdentityRow: View {
     HStack(alignment: .top) {
       Text(folders.displayName(source)).font(.headline).fixedSize(horizontal: false, vertical: true)
         .opacity(facts?.available == false ? 0.5 : 1)
+        .help(folders.fullPath(source))
       Spacer()
         Menu {
           if let facts, facts.not_backed_up > 0 || facts.needs_you > 0 {
