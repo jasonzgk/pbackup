@@ -1,0 +1,5 @@
+BackupDuck 0.7.1 requires an iPhone with iOS 18 or later.
+
+Quit and reopen BackupDuck after connecting a Pixel. Check that it opens without flashing a data error.
+In Settings, open BackupDuck Pro. Pro is included in this beta and backups work without a trial or purchase.
+Try backing up photos or Live Photos and confirm they appear in the Pixel's Photos.

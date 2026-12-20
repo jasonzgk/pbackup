@@ -1,0 +1,10 @@
+<resources>
+    <string name="help_tasks">I want to…</string>
+    <string name="help_problems">When something’s wrong</string>
+    <string name="help_search">Search help</string>
+    <string name="help_no_results">No matching topics. Try another word.</string>
+    <string name="updates_installed">Installed version</string>
+    <string name="updates_automatic_note">Look for a new version each day. Downloads and installation need your approval.</string>
+    <string name="dashboard_reset_question">Reset the access code?</string>
+    <string name="dashboard_revoke_question">Sign out all browsers?</string>
+</resources>

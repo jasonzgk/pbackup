@@ -1,0 +1,7 @@
+{
+  "version": "0.7.1",
+  "build": 93,
+  "android": "https://github.com/jasonzgk/pbackup/releases/download/v0.7.1/Pbackup-0.7.1-arm64.apk",
+  "mac": "https://github.com/jasonzgk/pbackup/releases/download/v0.7.1/Pbackup-0.7.1-arm64.zip",
+  "feed": "https://jasonzgk.github.io/pbackup/appcast.xml"
+}

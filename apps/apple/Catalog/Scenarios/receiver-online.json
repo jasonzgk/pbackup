@@ -1,0 +1,17 @@
+{
+  "id": "receiver.online",
+  "page": "settings",
+  "title": "Paired, receiver reachable",
+  "extends": "base-paired",
+  "expect": [
+    "Settings › Devices shows the verified connected Pixel and separate received/saved counts.",
+    "Switch Pixel opens the current Connect flow without removing the saved pairing."
+  ],
+  "actions": [
+    {
+      "action": "Choose Switch Pixel",
+      "result": "The current Connect flow opens; existing pairing is retained until another connection is confirmed."
+    }
+  ],
+  "step": "devices"
+}

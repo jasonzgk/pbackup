@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>BackupDuck</string>
+	<key>CFBundleExecutable</key>
+	<string>BackupDuck</string>
+	<key>CFBundleIconFile</key>
+	<string>BackupDuck</string>
+	<key>CFBundleIdentifier</key>
+	<string>app.backupduck</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>zh-Hans</string>
+	</array>
+	<key>CFBundleName</key>
+	<string>BackupDuck</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>0.7.1</string>
+	<key>CFBundleVersion</key>
+	<string>93</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>15.0</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_backupduck._tcp</string>
+	</array>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Transfer photos directly to your paired BackupDuck receiver on your local network.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Browse your library and back up selected or newly added original photos to your own receiver.</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>SUAutomaticallyUpdate</key>
+	<false/>
+	<key>SUEnableAutomaticChecks</key>
+	<true/>
+	<key>SUFeedURL</key>
+	<string>https://jasonzgk.github.io/pbackup/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>s+qs6cjo68nDzWOAs2OB4CyO5WtcjD19KDJ2Pu1fVN4=</string>
+	<key>SURequireSignedFeed</key>
+	<true/>
+	<key>SUVerifyUpdateBeforeExtraction</key>
+	<true/>
+	<key>BackupDuckUIRevision</key>
+	<string>1.2.10</string>
+</dict>
+</plist>

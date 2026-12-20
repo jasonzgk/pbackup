@@ -1,0 +1,5 @@
+"CFBundleDisplayName" = "Pbackup";
+"CFBundleName" = "Pbackup";
+"NSPhotoLibraryUsageDescription" = "Pbackup读取你的照片，直接送到你的 Pixel，不经过我们的服务器。";
+"NSLocalNetworkUsageDescription" = "Pbackup在你的 Wi‑Fi 里找到你的 Pixel，把照片直接送过去。";
+"NSCameraUsageDescription" = "Pbackup只用相机扫描 Pixel 上的连接码。";

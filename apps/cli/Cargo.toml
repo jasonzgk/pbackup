@@ -1,0 +1,16 @@
+[package]
+name = "backupduck"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+backupduck-core.workspace = true
+backupduck-store.workspace = true
+backupduck-transport.workspace = true
+tokio.workspace = true
+clap.workspace = true
+getrandom.workspace = true
+serde_json.workspace = true
+axum.workspace = true

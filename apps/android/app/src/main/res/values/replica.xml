@@ -1,0 +1,7 @@
+<resources>
+    <string name="duck_saved">In Photos</string>
+    <string name="duck_thermal">Temperature protection</string>
+    <string name="duck_device_name">Device name</string>
+    <string name="duck_storage_detail">Storage details</string>
+    <string name="duck_language">Language</string>
+</resources>

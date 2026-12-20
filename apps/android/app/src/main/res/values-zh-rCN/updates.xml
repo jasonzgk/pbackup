@@ -1,0 +1,15 @@
+<resources>
+    <string name="updates_automatic">自动检查更新</string>
+    <string name="updates_check">检查更新</string>
+    <string name="updates_checking">正在检查更新…</string>
+    <string name="updates_current">当前已是最新可用版本。</string>
+    <string name="updates_available">发现新版本 %1$s。</string>
+    <string name="updates_download">下载更新</string>
+    <string name="updates_downloading">正在下载并校验更新…</string>
+    <string name="updates_install">安装已下载更新</string>
+    <string name="updates_permission">请允许 BackupDuck 安装应用，然后返回点击安装。</string>
+    <string name="updates_confirm">请在 Android 安装页面确认更新。</string>
+    <string name="updates_check_failed">暂时无法检查更新。请稍后重试，或前往官网查看最新版本。</string>
+    <string name="updates_download_failed">下载或校验更新失败，请检查网络后重试。若系统提示签名不兼容，请保留现有应用并核对安装包来源。</string>
+    <string name="official_website">官方网站</string>
+</resources>

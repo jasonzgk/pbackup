@@ -1,0 +1,17 @@
+<resources>
+    <style name="DuckBottomSheetDialog" parent="ThemeOverlay.Material3.BottomSheetDialog" />
+    <style name="DuckFullPage" parent="AppTheme">
+        <item name="android:windowIsFloating">false</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+    <style name="DuckButtonFilled" parent="">
+        <item name="materialButtonStyle">@style/Widget.Material3.Button</item>
+    </style>
+    <style name="DuckButtonTonal" parent="">
+        <item name="materialButtonStyle">@style/Widget.Material3.Button.TonalButton</item>
+    </style>
+    <style name="DuckButtonText" parent="">
+        <item name="materialButtonStyle">@style/Widget.Material3.Button.TextButton</item>
+    </style>
+</resources>

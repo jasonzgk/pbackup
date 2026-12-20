@@ -1,0 +1,20 @@
+{
+  "id": "library.needsYou",
+  "page": "library",
+  "title": "Library, needs you",
+  "extends": "base-paired",
+  "library": {
+    "arriving": 8,
+    "gap_every": 9,
+    "needs_you": 4,
+    "recent": 30,
+    "view": "needsYou",
+    "saving": 4,
+    "publication_failed": 1,
+    "unknown": 1
+  },
+  "expect": [
+    "Only photos that need the user: failed sends, unavailable originals, or failed publication in Photos.",
+    "Tile marks: sending arrow up, received and saving clock, needs you filled triangle; saved and unknown have no mark. Receipt-based Not Backed Up still excludes received photos."
+  ]
+}

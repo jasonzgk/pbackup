@@ -1,0 +1,7 @@
+<resources>
+    <string name="duck_saved">已存进相册</string>
+    <string name="duck_thermal">温度保护</string>
+    <string name="duck_device_name">设备名称</string>
+    <string name="duck_storage_detail">存储明细</string>
+    <string name="duck_language">语言</string>
+</resources>

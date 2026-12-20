@@ -1,0 +1,22 @@
+export function completeRelease(releases) {
+  if (!Array.isArray(releases)) return null;
+  const versions = release => {
+    const match = /^v(\d+)\.(\d+)\.(\d+)(?:-(alpha|beta|rc)\.(\d+))?$/.exec(release.tag_name);
+    return match ? [...match.slice(1,4).map(Number), match[4] === 'alpha' ? 0 : match[4] === 'beta' ? 1 : match[4] === 'rc' ? 2 : 3, Number(match[5] || 0)] : null;
+  };
+  return releases.filter(r => !r.draft && r.published_at && versions(r)).sort((a,b) => {
+    const x=versions(a), y=versions(b); for(let i=0;i<5;i++) if(x[i]!==y[i]) return y[i]-x[i]; return 0;
+  }).map(r => {
+    const version=r.tag_name.slice(1), prefix=`https://github.com/jasonzgk/pbackup/releases/download/${r.tag_name}/`;
+    const asset=name=>r.assets?.find(a=>a.name===name && a.size>0 && a.browser_download_url===prefix+name)?.browser_download_url;
+    const mac=asset(`Pbackup-${version}-arm64.zip`),android=asset(`Pbackup-${version}-arm64.apk`),feed=asset('appcast.xml'),manifest=asset('android-update.json'),hashes=asset('SHA256SUMS');
+    return mac && android && feed && manifest && hashes ? {version,mac,android,feed} : null;
+  }).find(Boolean) || null;
+}
+export async function latestRelease() {
+  const response=await fetch('https://api.github.com/repos/jasonzgk/pbackup/releases?per_page=30',{headers:{Accept:'application/vnd.github+json','User-Agent':'Pbackup'},signal:AbortSignal.timeout(10000)});
+  if(!response.ok) throw Error('Release service unavailable');
+  const release=completeRelease(await response.json());
+  if(!release) throw Error('No complete release');
+  return release;
+}

@@ -1,0 +1,24 @@
+{
+  "id": "receiver.recovers",
+  "page": "settings",
+  "title": "Receiver comes back",
+  "extends": "base-paired",
+  "core": {
+    "check_pairing": [
+      {
+        "error": "network"
+      },
+      {
+        "error": "network"
+      },
+      {
+        "value": null
+      }
+    ]
+  },
+  "expect": [
+    "Settings › Devices first shows the saved Pixel as unreachable.",
+    "The existing scripted connection checks recover without user action and the status becomes connected."
+  ],
+  "step": "devices"
+}

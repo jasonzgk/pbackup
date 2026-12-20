@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="120dp"
+    android:height="120dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+    <path android:pathData="M162.0,512.0 A350.0,350.0 0 1,0 862.0,512.0 A350.0,350.0 0 1,0 162.0,512.0 Z" android:fillColor="#E6F7F2"/>
+    <path android:pathData="M282.0,316.0 H650.0 A28.0,28.0 0 0,1 678.0,344.0 V624.0 A28.0,28.0 0 0,1 650.0,652.0 H282.0 A28.0,28.0 0 0,1 254.0,624.0 V344.0 A28.0,28.0 0 0,1 282.0,316.0 Z" android:fillColor="#B8EBDD"/>
+    <path android:pathData="M322.0,354.0 H690.0 A28.0,28.0 0 0,1 718.0,382.0 V662.0 A28.0,28.0 0 0,1 690.0,690.0 H322.0 A28.0,28.0 0 0,1 294.0,662.0 V382.0 A28.0,28.0 0 0,1 322.0,354.0 Z" android:fillColor="#FFFFFF" android:strokeColor="#CBD5E1" android:strokeWidth="6" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+    <path android:pathData="M342.0,386.0 H670.0 A16.0,16.0 0 0,1 686.0,402.0 V584.0 A16.0,16.0 0 0,1 670.0,600.0 H342.0 A16.0,16.0 0 0,1 326.0,584.0 V402.0 A16.0,16.0 0 0,1 342.0,386.0 Z" android:fillColor="#E6F7F2"/>
+    <path android:pathData="M326,600 L326,536 L422,464 L516,530 L592,482 L686,554 L686,600 Z" android:fillColor="#01AE85"/>
+    <path android:pathData="M590.0,444.0 A24.0,24.0 0 1,0 638.0,444.0 A24.0,24.0 0 1,0 590.0,444.0 Z" android:fillColor="#F59E0B"/>
+    <path android:pathData="M335.0,626.0 H493.0 A9.0,9.0 0 0,1 502.0,635.0 V635.0 A9.0,9.0 0 0,1 493.0,644.0 H335.0 A9.0,9.0 0 0,1 326.0,635.0 V635.0 A9.0,9.0 0 0,1 335.0,626.0 Z" android:fillColor="#CBD5E1"/>
+    <path android:pathData="M580.0,636.0 A108.0,108.0 0 1,0 796.0,636.0 A108.0,108.0 0 1,0 580.0,636.0 Z" android:fillColor="#FFFFFF"/>
+    <path android:pathData="M598.0,636.0 A90.0,90.0 0 1,0 778.0,636.0 A90.0,90.0 0 1,0 598.0,636.0 Z" android:fillColor="#01AE85"/>
+    <path android:pathData="M644,638 L674,668 L734,606" android:strokeColor="#FFFFFF" android:strokeWidth="20" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+</vector>

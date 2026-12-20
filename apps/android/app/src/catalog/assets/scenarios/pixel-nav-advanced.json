@@ -1,0 +1,11 @@
+{
+  "id": "pixel.nav-advanced",
+  "extends": "base",
+  "page": "settings",
+  "surface": "advanced",
+  "title": "Advanced settings navigation",
+  "expect": [
+    "Opens the production Advanced settings page directly as a Fragment destination; the small Material top app bar title matches its Settings footer link.",
+    "System Back and the toolbar arrow return to Settings. Recreating the activity keeps this destination."
+  ]
+}

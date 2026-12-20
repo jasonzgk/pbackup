@@ -1,0 +1,26 @@
+{
+  "id": "settings.updates.ready",
+  "page": "settings",
+  "step": "updates",
+  "mac_only": true,
+  "title": "About · direct updates ready",
+  "extends": "base-paired",
+  "expect": [
+    "About shows one Version row with the update-status subtitle and a system disclosure. Its destination shows only status, Check for Updates and the Automatic Updates switch.",
+    "Check is enabled."
+  ],
+  "actions": [
+    {
+      "action": "Open the Version row.",
+      "result": "Update details opens with status and controls, without repeating the version."
+    },
+    {
+      "action": "Toggle automatic checks.",
+      "result": "The switch changes immediately in isolated catalog state."
+    },
+    {
+      "action": "Press Check for Updates.",
+      "result": "The synthetic driver disables the button; no network or installation occurs."
+    }
+  ]
+}

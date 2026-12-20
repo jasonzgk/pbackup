@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original AppIcon mask exported by scripts/export-menu-bar-icon.swift. -->
+<bitmap xmlns:android="http://schemas.android.com/apk/res/android"
+    android:src="@drawable/ic_launcher_duck_monochrome"
+    android:gravity="fill" />

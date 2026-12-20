@@ -1,0 +1,18 @@
+{
+  "id": "pixel.storage-unavailable",
+  "page": "storage",
+  "title": "Storage status unavailable",
+  "extends": "pixel.storage",
+  "expect": [
+    "Free space and Photos bytes remain measured by the host; BackupDuck, the three temporary-file category values and other space show —. No reclaimable footnote appears without a measured amount; there is no second scope footnote.",
+    "No usage segments imply unknown bytes are free; the existing free-up-after-saving switch is disabled with its setting-read failure explanation."
+  ],
+  "core": {
+    "receiver_settings": {
+      "error": "storage"
+    },
+    "receiver_storage_breakdown": {
+      "error": "storage"
+    }
+  }
+}

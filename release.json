@@ -1,0 +1,8 @@
+{
+  "version": "0.7.1",
+  "build": 93,
+  "distribution_scope": "ios",
+  "website": "https://jasonzgk.github.io/pbackup/",
+  "repository": "jasonzgk/pbackup",
+  "distribution_repository": "jasonzgk/pbackup"
+}

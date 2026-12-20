@@ -1,0 +1,1384 @@
+"receiver_paired" = "Pixel connected";
+"importing_originals" = "Preparing originals…";
+"retry_task" = "Retry";
+"photos_permission_needed" = "Allow photo access in Settings to export original resources.";
+"state_queued" = "Waiting to send";
+"state_running" = "Sending";
+"state_waiting" = "Retries automatically";
+"state_paused" = "Paused";
+"state_failed" = "Needs attention";
+"state_received" = "Received by Pixel";
+"state_published" = "In the Pixel’s Photos";
+"state_publication_pending" = "Saving to the Pixel’s Photos";
+"state_conversion_required" = "This Live Photo can’t be saved to the Pixel’s Photos as is";
+"state_publication_failed" = "Couldn’t save to the Pixel’s Photos; retry on the Pixel";
+"state_received_detail" = "Received in full by the Pixel; it shows whether the photo is in Photos";
+"state_received_previous" = "The Pixel has the earlier version; the edited version has not been sent";
+"error_network" = "No network; retries once connected.";
+"error_capacity" = "The Pixel is out of space; continues once space is freed.";
+"error_busy" = "The Pixel is busy; retries shortly.";
+"error_authentication" = "The Pixel no longer recognizes this device. Scan its code again to reconnect.";
+"error_integrity" = "The file didn’t arrive complete. The photo is still on this device.";
+"error_source_unavailable" = "This photo’s original isn’t available right now. Select it again.";
+"error_unsupported" = "This file or action isn’t supported yet.";
+"error_invalid_input" = "Invalid pairing code or file.";
+"error_conflict" = "A conflicting operation is still finishing. Try again shortly.";
+"error_not_found" = "The requested resource wasn’t found.";
+"error_storage" = "Couldn’t read or write this device’s storage.";
+"error_cancelled" = "Operation paused.";
+"error_internal" = "Couldn’t complete the operation.";
+"settings_done" = "Done";
+"discovery_pending" = "Waiting to prepare";
+"waiting_for_wifi" = "Waiting for Wi-Fi or the receiver";
+"error_history_unavailable" = "Photo library change history is unavailable. Turn automatic backup off and on to start tracking from now; select any missed photos manually. Already discovered items are retained.";
+"state_scheduled" = "Waiting for system scheduling";
+"nav_library" = "Library";
+"nav_transfers" = "Transfers";
+"nav_receiver" = "Receiver";
+"library_count" = "%d photos and videos";
+"library_filter_all" = "All";
+"library_filter_photo" = "Photos";
+"library_filter_motion" = "Live Photos";
+"library_filter_video" = "Videos";
+"media_type" = "Media type";
+"backup_selected" = "Back up selected (%d)";
+"photos_access_title" = "Photo access unavailable";
+"photos_access_description" = "Allow access to browse and choose the photos and videos you want to back up.";
+"photos_allow" = "Allow photo access";
+"photos_open_settings" = "Open Settings";
+"photos_access_denied" = "Photo access is off. Open Settings and allow Pbackup to access the photos you want to back up.";
+"photos_access_restricted" = "Photo access is restricted by this device. Check Screen Time or device management restrictions.";
+"library_empty" = "No photos in this view";
+"backup_paused" = "Backup paused";
+"cancel" = "Cancel";
+"state_not_queued" = "Not queued";
+"task_filter" = "Status";
+
+
+"desktop_pair_no_network" = "This Mac isn’t on a network. Join Wi‑Fi, then try again.";
+"desktop_pair_failed" = "The connection code couldn’t be made ready. Try again.";
+"desktop_pair_expired" = "The code expired. Try again for a new one.";
+"logs_privacy_note" = "Export includes events, queue counts, request stages, timing and numeric error codes. It excludes photo contents, filenames, full paths, endpoints and pairing credentials.";
+"logs_load_failed" = "Couldn’t load activity logs.";
+"logs_export" = "Export logs";
+"error_low_space" = "The Pixel is low on space. Retries automatically once space is freed.";
+"error_local_free_space" = "Not enough free space to prepare originals. Free up disk space to continue automatically.";
+"error_local_cache_budget" = "Temporary files are at their limit. Backup continues as transfers finish, or raise the limit in Settings.";
+
+
+"nav_backup" = "Backup";
+"nav_settings" = "Settings";
+"settings_version" = "Version";
+
+// Structured background diagnostics
+
+// Desktop navigation and settings states
+"storage_settings_invalid" = "Choose a supported storage or log-retention limit.";
+
+
+"device_name" = "Device name";
+"device_rename" = "Rename device";
+"device_name_note" = "Choose a recognizable name. Renaming doesn’t change your connected devices or backup history.";
+"device_name_invalid" = "Use 1–40 characters without line breaks or control characters.";
+"device_load_failed" = "Device details couldn’t be loaded.";
+"device_save_failed" = "The name couldn’t be saved. Please try again.";
+"device_save" = "Save";
+"history_state_scanning" = "Scanning available photos";
+"history_state_paused" = "Scan paused";
+"history_state_scanned" = "Scan finished";
+"error_history_snapshot_unavailable" = "This scan’s saved photo list is unavailable. Start a new scan to include the current library; already queued transfers remain.";
+"history_operation_failed" = "The library scan couldn’t continue. Your progress is saved; try again.";
+"library_filter_burst" = "Burst";
+"photos_access_denied_mac" = "Photo access is off. In System Settings → Privacy & Security → Photos, allow Pbackup to access your library.";
+"photos_settings_unavailable" = "Settings couldn’t be opened. Open the system settings manually to review photo access.";
+"library_loading" = "Loading your photo library…";
+"library_empty_all" = "No photos available";
+"library_empty_description" = "Photos and videos available in your system photo library will appear here. If access is limited, check which photos are shared with Pbackup.";
+"library_empty_filter_description" = "Try another media type, or show all your available photos and videos.";
+"library_show_all" = "Show All Photos";
+"photos_waiting_permission" = "Waiting for your choice in the system permission dialog…";
+"library_burst_count" = "Burst: %d photos";
+"library_burst_selection" = "Selecting a burst backs up all accessible frames.";
+"state_partial" = "Partially received";
+
+
+
+
+"state_preparing" = "Waiting for original preparation";
+
+"state_scanned" = "Scanned";
+"history_state_not_started" = "Library scan has not started";
+
+
+"updates_title" = "Version & Updates";
+"updates_automatic" = "Automatically check for updates";
+"updates_check" = "Check for Updates…";
+"updates_check_button" = "Check for Updates";
+"official_website" = "Official website";
+
+"error_receiver_unavailable" = "Waiting for the Pixel. Photo preparation is paused.";
+"state_confirming" = "Waiting for receiver confirmation";
+
+"transfer_concurrency" = "Concurrent uploads";
+"menu_open" = "Open Pbackup";
+"menu_quit" = "Quit Pbackup";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// Transfer browser order
+
+// Per-list ordering strategies
+
+
+// Desktop folder sources
+"nav_sources" = "Backup sources";
+"folder_choose" = "Choose folder";
+"mac_folder_follow_auto" = "Include in Auto Backup";
+"mac_folder_follow_note" = "Turn off to pause automatic backup for this folder. Queued transfers continue.";
+"mac_folder_global_off" = "Auto Backup is off for this Mac. Only included folders resume when you turn it on.";
+"folder_automatic" = "Automatic Backup";
+"folder_scan_note" = "Includes Photos and Videos in Subfolders.";
+"folder_scanning" = "Checking…";
+"folder_scan_failed" = "Check interrupted; retrying shortly";
+"folder_paused" = "Paused";
+"folder_pair_first" = "Waiting for a paired receiver";
+"folder_receiver_changed" = "Receiver changed; confirm backup to the current device";
+"folder_queue_wait" = "Transferring; more files will be prepared shortly";
+"folder_up_to_date" = "Checked";
+"folder_attention" = "Files need attention";
+"folder_preparing" = "Preparing originals…";
+"folder_cache_wait" = "Waiting for staging space";
+"folder_offline" = "Folder unavailable. Check the connection or permissions.";
+"state_excluded" = "Excluded from initial backup";
+"folder_settling" = "Checking files ready for backup…";
+"folder_unsupported_media" = "This file couldn’t be read as a supported photo or video.";
+
+
+"folder_more" = "More";
+"folders_refresh" = "Refresh";
+"folders_refresh_help" = "Check folders again and show newly added files (does not start a backup)";
+
+"folder_reveal" = "Show in Finder";
+
+
+"folder_check_requested" = "Waiting to Check…";
+
+"folder_check_running" = "Checking…";
+
+"folder_check_finished" = "Check Complete";
+
+
+"folder_backup_requested" = "Backup Started";
+
+"folder_action_failed" = "Failed. Try Again.";
+
+"folder_pause_explanation" = "New Tasks Paused";
+
+"folder_automatic_on" = "Automatic Backup On";
+
+"folder_automatic_off" = "Automatic Backup Off";
+
+"mac_nav_library" = "System Library";
+
+"mac_nav_sources" = "Folders";
+
+"mac_nav_backup" = "Backup overview";
+
+"folder_list_layout" = "File list layout";
+"folder_list_flat" = "Flat";
+"folder_list_tree" = "Folders";
+
+"folder_sort_modified_desc" = "Modified: Newest First";
+
+"folder_manual_idle" = "Manual backup";
+"folder_global_wait" = "Scheduled. Resume all backups to continue.";
+"folder_issue_missing" = "The file was moved or deleted; the original path is unavailable.";
+"folder_retry_requested" = "File retry scheduled";
+
+"folder_auto_enabled" = "Automatic backup is on";
+
+"folder_file_changed" = "The file moved or changed. Rescanning.";
+
+
+// Folder rules and failure recovery
+"folder_rules" = "Backup rules";
+"state_ignored" = "Ignored file version";
+
+
+
+
+
+
+
+
+
+
+"brand_name" = "Pbackup";
+
+"brand_name" = "Pbackup";
+
+
+/* Design v1.1 */
+"design_capture_time" = "Captured";
+
+"state_active" = "In progress";
+"state_attention" = "Failed";
+"state_saved" = "In Pixel gallery";
+"design_conversion_kept" = "It is kept safely on the Pixel and wasn’t converted.";
+
+"close" = "Close";
+
+
+"error_conversion_required" = "This file needs compatibility conversion. You can enable it in Pixel settings, then retry; conversion may re-encode media.";
+
+"design_capture_unknown" = "Capture time not provided";
+
+"apple_working" = "Saving…";
+
+"apple_scan_frame_note" = "Keep the entire pairing code inside the viewfinder.";
+"apple_camera_unavailable" = "The camera isn’t available right now.";
+"apple_camera_unavailable_note" = "Make sure another app isn’t using the camera, then scan again.";
+"apple_camera_restricted" = "Camera access is off";
+"apple_camera_restricted_note" = "Allow Pbackup to use the camera in Settings to scan the code.";
+"apple_scan_again" = "Scan Again";
+"apple_appearance" = "Appearance";
+"apple_appearance_system" = "System";
+"apple_appearance_light" = "Light";
+"apple_appearance_dark" = "Dark";
+"apple_language" = "Language";
+"apple_language_open_settings" = "Change in Settings";
+"mac_receiver_connection_note" = "Connect Mac and Pixel to the same reachable local network. Your VPN must allow local network connections.";
+"apple_retry_failed" = "The retry request wasn’t submitted. Keep this window open and try again.";
+"apple_selected_backup_failed" = "Couldn’t add these to the backup. Your selection is kept; try again.";
+"apple_selected_receiver_needed" = "Connect a Pixel before backing up your selection. Your selection is kept.";
+"apple_selected_already_preparing" = "Other originals are being prepared. Your selection is kept; try again when they’re ready.";
+"apple_selected_history_scanning" = "Earlier photos are being counted. Your selection is kept; try again when counting finishes.";
+
+"mac_language_system_note" = "Choose the language for Pbackup in System Settings → General → Language & Region, then reopen the app.";
+"mac_language_open_failed" = "System Settings couldn’t be opened. Open Language & Region manually from the Apple menu.";
+
+"apple_photo_detail" = "Photo details";
+
+
+
+"logs_export_preparing" = "Preparing the current activity log…";
+"logs_export_share" = "Save or share";
+"logs_export_failed" = "Couldn’t prepare the activity log. Retry; app data and originals are unchanged.";
+"logs_empty" = "No activity recorded yet";
+"logs_loading" = "Loading the activity log…";
+"error_pairing_pause_failed" = "Couldn’t pause the current transfer. Try again before connecting a new device. Your connected devices are unchanged.";
+
+"apple_photos_limited_note" = "Only photos you allow are shown.";
+
+"mac_folder_settings_unavailable" = "Folder-source settings couldn’t be read. Existing settings remain unchanged. Retry loading.";
+
+"mac_folder_operation_recovery" = "The operation plan is saved, but some steps are still unconfirmed. This source won’t send until recovery completes.";
+"mac_folder_recover_operation" = "Recover unfinished operation";
+"mac_folder_ignore_applied_recovery" = "Ignoring has taken effect, but its record has not been saved. Recover the unfinished operation; originals are retained.";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+"mac_fidelity_thumbnail_title" = "Show thumbnails";
+
+
+
+
+
+
+
+"mac_fidelity_folder_range_title" = "Backing up existing files freezes this run’s range";
+
+"mac_fidelity_folder_range_note" = "Unchanged files already received are skipped. Automatic backup handles new and modified content after enabling.";
+
+
+
+
+
+
+
+"mac_fidelity_back" = "Back";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+"library_select" = "Select";
+"library_preview" = "Photo preview";
+"library_selected_count" = "%d selected";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+"mac_library_preview_unavailable" = "The full media isn’t available to preview on this Mac.";
+
+
+
+
+
+
+"folder_auto_disabled" = "Automatic backup is off";
+
+"library_count_compact" = "%@ items";
+
+"library_selection_title" = "%d selected";
+
+
+"about_title" = "About Pbackup";
+
+"mac_list_display_settings" = "List display";
+
+// Complete accepted backup task categories.
+"original_preparation_detail" = "Original preparation";
+
+
+"library_footer_counts" = "%@ photos, %@ videos";
+
+
+"apple_selected_submitting" = "Adding backup tasks…";
+
+
+
+"preview_cloud_setting" = "Load previews from iCloud";
+"preview_previous" = "Previous";
+"preview_next" = "Next";
+"preview_file_size" = "File size";
+"preview_format" = "Format";
+"preview_camera" = "Camera";
+"preview_lens" = "Lens";
+"preview_aperture" = "Aperture";
+"preview_exposure" = "Exposure";
+"preview_iso" = "ISO";
+"preview_location" = "Capture location";
+
+"scope_type_photo" = "Still photos";
+"scope_type_motion" = "Live Photos";
+"scope_type_video" = "Videos";
+"scope_type_burst" = "Bursts";
+"scope_empty" = "No media types selected";
+"scope_album_count" = "%d albums";
+"scope_all_albums" = "All albums";
+"scope_all_albums_summary" = "Every album is included";
+"scope_album_unavailable" = "Album unavailable or access restricted";
+"scope_albums_empty" = "No accessible albums";
+"scope_load_failed" = "Backup scope couldn’t be read. Select the intended scope before continuing.";
+
+"library_view_mode" = "Library view";
+"library_view_all" = "All photos";
+"library_view_days" = "Days";
+"library_view_months" = "Months";
+"preview_still_file_size" = "Still image size";
+"preview_info_unavailable" = "Some photo information is unavailable.";
+"preview_burst_index" = "Frame %d of %d";
+"preview_burst_previous" = "Previous burst frame";
+"preview_burst_next" = "Next burst frame";
+
+"scope_media_types" = "Media Types";
+"scope_all_types" = "All media types";
+"scope_albums_title" = "Albums";
+"scope_search_albums" = "Search albums";
+"scope_summary_note" = "Applies to new photos and to the next backup of earlier photos.";
+"preview_hide_info" = "Close information";
+
+
+"preview_loading" = "Loading preview…";
+
+"calendar_years" = "Years";
+"calendar_months" = "Months";
+"calendar_all" = "All";
+"calendar_zoom_in" = "Zoom In";
+"calendar_zoom_out" = "Zoom Out";
+"calendar_original_aspect" = "Original Aspect Grid";
+"calendar_display_options" = "Display Options";
+"calendar_navigation" = "Show navigation";
+"calendar_show_selected" = "Show Selected (%d)";
+"select" = "Select";
+"library_deselect_all" = "Deselect All";
+"calendar_backup_action" = "Back up selected";
+
+"calendar_grid_columns" = "%d columns";
+
+"calendar_zoom_changing" = "Adjusting zoom";
+
+"calendar_select_items" = "Select Items";
+
+"calendar_muted_video" = "Muted video preview";
+
+"scope_album_items" = "%@ items";
+
+
+
+"scope_album_item" = "%@ item";
+"scope_album_view" = "View Album";
+"scope_album_choose" = "Choose Album";
+"scope_album_deselect" = "Deselect Album";
+"scope_album_select_short" = "Select";
+"scope_album_deselect_short" = "Deselect";
+"scope_album_no_photos" = "This album has no accessible photos or videos.";
+
+"library_browse_selected" = "Browse Selected Photos";
+"library_deselect_item" = "Deselect Item";
+"library_select_item" = "Select Item";
+
+
+
+
+
+"preview_resolution" = "Resolution";
+"preview_video_duration" = "Video length";
+
+
+
+
+
+
+
+"calendar_backup_short" = "Back Up";
+
+"mac_library_all_photos" = "All Photos";
+
+"mac_library_zoom_out" = "Smaller thumbnails";
+
+"mac_library_zoom_in" = "Larger thumbnails";
+
+
+
+"mac_library_back" = "Back to library";
+
+"library_filter" = "Filter";
+"settings_auto_backup" = "Auto Backup";
+"settings_on" = "On";
+"settings_off" = "Off";
+"settings_pair_first" = "Not Connected";
+"settings_folders" = "Folders";
+"settings_folders_value" = "%d folders";
+"settings_help_center" = "Help Center";
+"settings_diagnostics" = "Diagnostics";
+"settings_version_footer" = "Pbackup %@ (%@)";
+"settings_backs_up_to" = "Backs up to %@";
+"settings_no_receiver" = "No Pixel connected";
+"settings_edit" = "Edit";
+"settings_open_failed" = "Pbackup couldn’t open its data";
+"settings_auto_switch" = "Back Up New Photos";
+"settings_auto_footer" = "New photos are sent to %@ automatically. Choose to back up earlier photos in Backup.";
+"settings_auto_footer_mac" = "Automatically back up new photos from Photo Library and added folders to %@.";
+"settings_auto_footer_unpaired" = "Connect a Pixel to turn on Auto Backup.";
+"settings_includes" = "Includes";
+"settings_includes_footer" = "Backing up earlier photos uses the same choices.";
+"settings_media_types" = "Media Types";
+"onboarding_title" = "Bigger than iCloud.\nSimpler than a NAS.\nAnd free.";
+"onboarding_subtitle" = "One old Pixel backs up all your photos to Google Photos, full quality, without limits.";
+"onboarding_step_progress" = "Step %d of %d";
+"onboarding_step_install" = "Install Pbackup on a Pixel";
+"onboarding_step_install_note" = "An old Pixel is all it takes";
+"onboarding_step_connect" = "Connect the two devices";
+"onboarding_step_connect_note" = "The Pixel shows a code; your iPhone scans it";
+"onboarding_step_backup" = "Photos back up to Google Photos";
+"onboarding_step_backup_note" = "Free and unlimited";
+"onboarding_fine_print" = "Original Pixel: unlimited Original quality. Pixel 2 to 5: unlimited Storage saver. The offer is Google’s.";
+"onboarding_start" = "Get Started";
+"onboarding_install_title" = "Install Pbackup on your Pixel";
+"onboarding_install_body" = "Scan this code with the Pixel’s camera to open the download page.";
+"onboarding_install_done" = "It’s Installed";
+"onboarding_connect_title" = "Scan the code on your Pixel";
+"onboarding_connect_body" = "Open Pbackup on the Pixel. It shows a code; scan it with this iPhone.";
+"onboarding_connected_title" = "Connected to %@";
+"onboarding_connected_body" = "Your photos now go straight to this Pixel.";
+"onboarding_continue" = "Continue";
+"onboarding_photos_title" = "Let Pbackup read your photos";
+"onboarding_photos_direct" = "Originals go directly to your Pixel";
+"onboarding_photos_private" = "Never through Pbackup’s servers";
+"onboarding_photos_quality" = "Full quality, never compressed";
+"onboarding_choose_auto" = "Back up new photos";
+"onboarding_choose_auto_note" = "New photos back up automatically. You can turn this off later in Settings.";
+"onboarding_choose_earlier" = "Also back up your %@ earlier photos and videos?";
+"onboarding_choose_earlier_unknown" = "Also back up your earlier photos?";
+"onboarding_choose_earlier_note" = "However many there are, they can finish sending in the background. If your Pixel runs low on space, you can free up photos already backed up to Google Photos.";
+"onboarding_choose_all" = "Back Up Everything";
+"onboarding_choose_new_only" = "Only New Photos";
+"onboarding_first_title" = "Your first photo is in the Pixel’s Photos";
+"onboarding_first_notify" = "We only notify you when something needs you. Turn on notifications?";
+"onboarding_notify" = "Turn On Notifications";
+"onboarding_later" = "Not Now";
+"settings_advanced" = "Advanced Settings";
+"settings_temp_files" = "Temporary Files";
+"settings_temp_files_note" = "Files used to prepare photos for backup. They’re cleared automatically once sent.";
+"settings_temp_files_clear_failed" = "Couldn’t clear: %@";
+"settings_thumbnails" = "Thumbnails";
+"settings_thumbnails_note" = "Thumbnails saved while browsing your library. They’re rebuilt after clearing.";
+"settings_clear_now" = "Clear Now";
+"settings_specific_albums" = "Albums";
+"hub_not_paired" = "No Pixel connected yet";
+"hub_not_paired_note" = "Once connected, new photos are saved to Photos on your Pixel automatically.";
+"hub_connect" = "Connect a Pixel";
+"hub_opening" = "Opening your backup…";
+"hub_caught_up_saving" = "Photos reached your Pixel";
+"hub_saving_note" = "%@ items are still being saved to the Pixel’s Photos.";
+"hub_caught_up" = "All your photos are in the Pixel’s Photos";
+"hub_last_backup" = "Last backup %@";
+"hub_empty" = "No photos backed up yet";
+"hub_empty_note" = "Turn on Auto Backup, or pick photos in your library.";
+"hub_backing_up" = "Backing up %1$@ items · about %2$@";
+"hub_backing_up_count" = "Backing up %@ items";
+"hub_backing_up_without_total" = "Backing up";
+"hub_folder_delivered" = "Reached your Pixel: %@ items";
+"hub_folder_delivery_progress" = "Folder files delivered: %1$@ of %2$@";
+"hub_folder_counting" = "Checking which folder files to back up…";
+"hub_keep_awake" = "Keep the Screen On Until Done";
+"hub_keep_awake_note" = "Backups are fastest with Pbackup open.";
+"hub_pause" = "Pause";
+"hub_resume" = "Resume Backup";
+"hub_paused" = "Backup is paused";
+"hub_paused_note" = "New photos wait in order and continue when you resume.";
+"hub_earlier" = "Earlier photos";
+"hub_earlier_done" = "All earlier photos are in the backup";
+"hub_problem_offline" = "Can’t reach %@";
+"hub_problem_offline_note" = "New photos wait in order and continue when the Pixel is back.";
+"hub_problem_offline_action" = "What to Do";
+"hub_problem_rejected" = "The Pixel no longer recognizes this iPhone";
+"hub_problem_rejected_note" = "Scan its code again to reconnect. Earlier backups aren’t affected.";
+"hub_problem_rejected_action" = "Reconnect";
+"hub_problem_receiver_full" = "The Pixel is out of space; paused";
+"hub_problem_receiver_full_note" = "It continues once space is freed on the Pixel.";
+"hub_problem_phone_full" = "Not enough space on this iPhone; paused";
+"hub_problem_phone_full_note" = "It continues once space is freed.";
+"hub_problem_local_network" = "Pbackup can’t use the local network";
+"hub_problem_local_network_note" = "In Settings, turn on Local Network for Pbackup.";
+"hub_problem_local_network_note_mac" = "In Local Network settings, turn Pbackup off and on again.";
+"hub_problem_photos" = "Pbackup can’t see your photos";
+"hub_problem_photos_note" = "Allow access and new photos back up automatically.";
+"hub_problem_photos_action" = "Open Settings";
+"hub_problem_convert" = "%@ Live Photos can’t be saved to the Pixel’s Photos as is";
+"hub_problem_convert_note" = "Kept safely on the Pixel.";
+"hub_problem_convert_action" = "What Can I Do?";
+"hub_help_title" = "When the Pixel can’t be reached";
+"hub_help_wifi" = "Your iPhone and Pixel are on the same Wi‑Fi (not a guest network)";
+"hub_help_running" = "The Pixel is on and Pbackup is receiving";
+"hub_help_vpn" = "If a VPN is on, turn it off and try again";
+"hub_problem_mac_full" = "Not enough space on this Mac; paused";
+"hub_problem_photos_action_mac" = "Open System Settings";
+"hub_help_wifi_mac" = "Your Mac and Pixel are on the same Wi‑Fi (not a guest network)";
+"hub_help_check" = "Check Again";
+
+"records_title" = "Backup History";
+"records_scope" = "%2$@ items backed up to %1$@";
+"records_load_failed" = "Couldn’t load backup history";
+"records_try_again" = "Try Again";
+"records_empty" = "No photos backed up yet";
+"records_empty_note" = "Backed-up photos appear here by date.";
+"records_needs_you" = "Needs You";
+"records_today" = "Today";
+"records_yesterday" = "Yesterday";
+"records_day_unknown" = "Date unknown";
+"records_cause_live" = "%@ Live Photos can’t be saved to the Pixel’s Photos as they are";
+"records_cause_live_note" = "Kept safely on the Pixel.";
+"records_cause_incomplete" = "%@ items didn’t arrive complete";
+"records_cause_not_sent" = "%@ items weren’t sent";
+"records_cause_retry_note" = "They’re still on this device and can be sent again.";
+"records_cause_original" = "Originals of %@ items aren’t available right now";
+"records_cause_original_note" = "Pbackup couldn’t get these originals from this device or iCloud. Try again later.";
+"records_cause_pixel" = "%@ items couldn’t be saved to the Pixel’s Photos";
+"records_cause_pixel_note" = "The Pixel has them. Open Pbackup on the Pixel to retry.";
+"records_fact_sent" = "Sent to %@";
+"records_fact_saved" = "In the Pixel’s Photos";
+"records_fact_saving" = "Saving to the Pixel’s Photos";
+"records_mark_sending" = "Sending";
+"records_detail_title" = "Backup";
+"records_done" = "Done";
+"records_preparing" = "Getting ready to send";
+"records_after_sent" = "Saved to Photos after it reaches the Pixel";
+"records_fact_not_sent" = "Not sent to %@";
+"records_fact_sending" = "Sending to %@";
+"records_fact_waiting" = "Waiting to send to %@";
+"records_fact_not_saved" = "Not in the Pixel’s Photos";
+"records_fact_not_saved_note" = "Open Pbackup on the Pixel to retry.";
+"records_fact_not_yet_saved" = "Not in the Pixel’s Photos yet";
+"records_detail_retry_note" = "This photo is still on this device and can be sent again.";
+"records_detail_original_note" = "Pbackup couldn’t get this original from this device or iCloud. Try again later.";
+"records_detail_pixel_note" = "The Pixel has this photo. Open Pbackup on the Pixel to retry.";
+"nav_photos" = "Photos";
+"mac_section_photos" = "Photos";
+"mac_section_backup" = "Backup";
+"mac_nav_photo_library" = "Photo Library";
+"mac_nav_overview" = "Overview";
+"settings_devices" = "Devices";
+"connect_again_title" = "Reconnect to your Pixel";
+"connect_again_body" = "Open Pbackup on the Pixel so it shows its code, then scan it. Earlier backups aren’t affected.";
+"connect_code_unreadable" = "That isn’t a Pbackup code. Scan the code shown on your Pixel.";
+"records_cloud_footer" = "Check cloud backup in Google Photos.";
+"library_view_section" = "Backup";
+"library_view_all" = "All Photos";
+"library_view_notBackedUp" = "Not Backed Up";
+"library_view_failed" = "Backup details aren’t available right now, so all photos are shown.";
+"mac_connect_title" = "Scan this code with your Pixel";
+"mac_connect_step_open" = "On the Pixel, open Pbackup and tap Connect a Device (also in Settings › Connected Devices).";
+"mac_connect_step_switch" = "Tap Connect a Mac Instead, then Scan.";
+"mac_connect_step_scan" = "Point the Pixel’s camera at the code on the left.";
+"mac_connect_note" = "It connects by itself once scanned. Only let your own devices scan this code.";
+"mac_connect_connecting" = "Connecting…";
+"mac_connect_code" = "Connection code";
+"mac_connect_try_again" = "Try Again";
+"hub_recent" = "Recently Backed Up";
+"hub_needs_you_count" = "%@ items need you";
+"library_view_pill" = "%1$@ · %2$@";
+"library_view_clear" = "Shows all photos";
+"device_connected_now" = "Connected";
+"device_last_seen" = "Last seen %@";
+"device_unreachable" = "Can’t reach it right now";
+"device_received" = "Received by this Pixel";
+"device_saved" = "In its Photos";
+"device_google_note" = "Pbackup can’t see whether Google Photos has backed them up. Open Google Photos on the Pixel to check.";
+"device_switch" = "Connect a Different Pixel";
+"library_info_not_backed_up" = "Not backed up yet";
+"help2_search" = "Search Help";
+"help2_tasks" = "I want to…";
+"help2_problems" = "When something’s wrong";
+"help2_confirm_title" = "Check that my photos are saved";
+"help2_confirm_body" = "Open a photo in Photos and tap Info to see Backup: when it was sent to your Pixel and when it was saved to the Pixel’s Photos.\n\nOn Backup, “All your photos are in the Pixel’s Photos” means every photo has been saved there.\n\nUploading to Google Photos happens on the Pixel. Pbackup can’t see it, so open Google Photos on the Pixel to check.";
+"help2_faster_title" = "Back up faster";
+"help2_faster_body" = "Backups are fastest with Pbackup open and the screen on. Turn on “Keep the Screen On Until Done” on Backup during a large batch.\n\nKeep your iPhone and Pixel on the same Wi‑Fi, and the Pixel plugged in. In the background iOS slows Pbackup down; opening it continues at full speed.";
+"help2_switch_title" = "Use a different Pixel";
+"help2_switch_body" = "Go to Settings › Devices › Connect a Different Pixel. Open Pbackup on the new Pixel so it shows its code, then scan it with your iPhone.\n\nPhotos already saved on the old Pixel stay there.";
+"help2_some_title" = "Back up only some photos";
+"help2_some_body" = "Go to Settings › Auto Backup. Choose which kinds of photos to include, or back up only certain albums.\n\nEarlier photos are started and paused on Backup.";
+"help2_space_title" = "Free up space on the Pixel";
+"help2_space_body" = "When your Pixel is almost full, tap “Free up space” in Google Photos on the Pixel to remove photos already backed up to the cloud.\n\nYou can also turn on system Smart Storage in Pbackup › Settings › Storage on the Pixel to handle this automatically.\n\nPhotos on your iPhone aren’t affected.";
+"help2_offline_title" = "Can’t reach the Pixel";
+"help2_offline_body" = "Check in this order:\n• Allow Pbackup in Settings › Privacy & Security › Local Network.\n• Keep iPhone and Pixel on the same Wi‑Fi. Guest networks can block the connection.\n• Keep the Pixel on with Pbackup running.\n• Try again with your VPN off.\n\nNew photos wait and continue automatically when the Pixel is back.";
+"help2_missing_title" = "Some photos aren’t backed up";
+"help2_missing_body" = "In Photos, choose Not Backed Up to see which ones. Photos that need you are under Needs You in Backup › Backup History, with the reason and what to do.\n\nPbackup can only back up photos it may read. If you allowed only some photos, change it to All Photos in the Settings app.";
+"help2_live_title" = "A Live Photo can’t be saved to Photos";
+"help2_live_body" = "The Pixel’s Photos can’t save these Live Photos as they are, but they are kept safely on the Pixel.\n\nTo save them to Photos, open Pbackup › Settings › Advanced Settings › Format Conversion on the Pixel. Converting reduces the quality of the video part a little.";
+"help2_stopped_title" = "Backup stopped";
+"help2_stopped_body" = "Backup says why: paused, can’t reach the Pixel, out of space, or no access to photos. Follow what that card says.\n\nIf you swiped Pbackup away, open it again so it can continue in the background.";
+"notify_unreachable_title" = "Can’t reach %@ for a day";
+"notify_unreachable_body" = "New photos are waiting in order. Check that the Pixel is on, on Wi‑Fi, and Pbackup is open on it.";
+"notify_full_title" = "The Pixel is out of space";
+"notify_full_body" = "Photos are waiting. Backup continues once space is freed on the Pixel.";
+"notify_convert_title" = "%@ Live Photos need you";
+"notify_convert_body" = "They’re kept safely on the Pixel. Open Pbackup to choose what to do.";
+"notify_earlier_title" = "Earlier photos are all backed up";
+"notify_earlier_body" = "They are in the Pixel’s Photos. Open Pbackup to see them.";
+"menu_settings" = "Settings…";
+
+"device_discard_title" = "Discard name changes?";
+"device_discard" = "Discard Changes";
+
+// Mac Folders photo browsing and preferences.
+"folders_empty_title" = "No folders yet";
+"folders_empty_note" = "Photos from camera exports, SD cards and external drives can be backed up to your Pixel too.";
+"folders_add" = "Add Folder…";
+"folders_add_button" = "Add Folder";
+"folders_add_named" = "Add “%@”";
+"folders_add_confirm" = "Add";
+"folders_already_included" = "This folder is inside an added folder, or contains one. Choose a different folder or remove the existing one first.";
+"folders_scan_failed" = "Couldn’t read this folder. Check that the drive is connected and try selecting it again.";
+"folders_count_failed" = "Couldn’t count photos";
+"folders_show" = "Show";
+"folders_by_folder" = "By Folder";
+"folders_search" = "Search";
+"folders_counting" = "Counting…";
+"folders_disconnected" = "Drive not connected. Photos already backed up are unaffected. Backup continues when the drive returns.";
+"folders_needs_you" = "%2$@ need you.";
+"folders_backing_up" = "Backing up %@ (%@).";
+"folders_not_backed_up" = "%2$@ aren’t backed up yet.";
+"folders_saved" = "%2$@ are in the Pixel’s Photos.";
+"folders_unsupported" = "%llu files won’t be backed up.";
+"folders_unsupported_info" = "Why these files won’t be backed up";
+"folders_unsupported_note" = "Pbackup can’t save these photo formats, including RAW, to the Pixel’s Photos. The files stay on your Mac.";
+"folders_settings" = "Folder Settings…";
+"folders_back_up_remaining" = "Back Up Remaining Photos";
+"folders_back_up_selected" = "Back Up Selected";
+"folders_stop_title" = "Remove Folder…";
+"folders_stop_button" = "Remove Folder";
+"folders_stop" = "Remove Folder";
+"folders_stop_question" = "Remove “%@”?";
+"folders_stop_note" = "This folder will be removed from Pbackup and stop backing up. Files on your Mac and photos already in the Pixel’s Photos won’t be deleted.";
+"folders_count_size" = "%@ · %@";
+"folders_add_decision" = "Which photos would you like to back up?";
+"folders_include_existing" = "Everything in this folder, including new photos";
+"folders_only_new" = "Only photos added from now on";
+"folders_add_note" = "New photos follow Auto Backup. Files on your Mac stay where they are.";
+"folders_settings_note" = "New photos in these folders follow Auto Backup. Stopping a folder deletes nothing on your Mac or in the Pixel’s Photos.";
+"folders_file_rules" = "File Rules";
+"folders_skip" = "Skip these";
+"folders_only" = "Only back up these (empty means everything)";
+"folders_rules_note" = "Rules apply to later checks. Photos already in the Pixel’s Photos are unaffected.";
+"folders_rules_error" = "These rules couldn’t be saved. Check the entries and try again.";
+"folders_external_location" = "%@ external drive";
+"folders_show_info" = "Show Info";
+"folders_photo_saved" = "In the Pixel’s Photos";
+"folders_photo_saving" = "Received by Pixel. Saving to Photos.";
+"folders_photo_sending" = "Sending to Pixel";
+"folders_photo_needs_you" = "This photo needs you.";
+"folders_photo_not_backed_up" = "Not backed up yet";
+"folders_date_fallback" = "No capture date was available. Showing the file’s modification date.";
+
+"notifications_title" = "Backup notifications";
+
+"notifications_allow" = "Allow notifications";
+
+"notifications_settings" = "Open notification settings";
+
+"notifications_note" = "Only when the Pixel needs you or earlier photos finish saving. Routine backups stay quiet.";
+
+"notifications_permission_failed" = "Notification access couldn’t be requested. Try again.";
+
+
+"hub_problem_photos_need_you" = "%@ items need you";
+
+"hub_problem_photos_need_you_note" = "Some items aren’t saved yet. Open to see why and what to do.";
+
+"activity_finding" = "Counting earlier photos";
+
+"activity_preparing" = "Preparing photos";
+
+"activity_sending" = "Backing up photos";
+
+"activity_saving" = "Saving to the Pixel’s Photos";
+
+"activity_paused" = "Backup paused";
+
+"activity_waiting" = "Waiting for the Pixel";
+
+"activity_attention" = "Photos need you";
+
+"activity_saved" = "Photos saved";
+
+"activity_remaining" = "%@ items left";
+
+"activity_stale" = "Open Pbackup for the current status";
+
+"activity_action_failed" = "Couldn’t change backup. Open Pbackup.";
+
+"activity_open" = "Open Pbackup";
+
+"activity_progress" = "This batch saved to the Pixel’s Photos";
+
+"activity_pause_intent" = "Change backup pause";
+
+"activity_receiver_parameter" = "Receiver";
+
+"activity_session_parameter" = "Activity session";
+
+"activity_paused_parameter" = "Pause backup";
+
+"activity_known_remaining" = "%@ items waiting so far";
+
+"activity_sending_receiver" = "Backing up to %@";
+
+"activity_preparing_receiver" = "Preparing photos for %@";
+
+"activity_saving_receiver" = "Saving to Photos on %@";
+
+"activity_paused_receiver" = "Sending to %@ paused";
+
+"activity_waiting_receiver" = "Waiting to connect to %@";
+
+"activity_finding_receiver" = "Counting earlier photos · %@";
+
+"activity_attention_receiver" = "Photos need you · %@";
+
+"activity_saved_receiver" = "Saved to Photos on %@";
+
+/* Standard Mac status menu. */
+"menu_backup_destination" = "%1$@ to %2$@";
+"menu_pause_backup" = "Pause Backup";
+"menu_problem_receiver_rejected" = "The Pixel no longer recognizes this Mac";
+
+"scope_albums_selection" = "%@ · about %@";
+"scope_albums_unknown_count" = "%@ · photo count unavailable";
+
+"scope_selection_album" = "%@ album";
+"scope_selection_albums" = "%@ albums";
+"scope_selection_photo" = "%@ item";
+"scope_selection_photos" = "%@ items";
+
+// Selected backup: durable intent and in-place toolbar feedback.
+"selection_backup_count" = "Back Up %d Photos";
+"selection_backup_added" = "Added to Backup";
+"grid_info_no_selection" = "No Photos Selected";
+"grid_info_select_photo" = "Select a photo to view its information.";
+"selection_backup_repeat_title" = "Back up these photos again?";
+"selection_backup_repeat_action" = "Back Up Again";
+"selection_backup_repeat_note" = "Some selected photos are already in your Pixel’s Photos. Backing them up again can create another copy in Photos.";
+"selection_backup_failed_title" = "Could Not Add to Backup";
+
+/* Photo-library comparison context menu. */
+"library_context_backup" = "Back Up";
+"library_context_history" = "Show in Backup History";
+"library_context_share" = "Share";
+
+/* Settings bottom and About */
+"settings_send_feedback" = "Send Feedback";
+"settings_feedback_join" = "Join the User Feedback Group";
+"settings_feedback_email" = "Email Us (Attach Diagnostics)";
+"settings_feedback_subject" = "Pbackup Feedback";
+"settings_feedback_attachment_note" = "Review the attached diagnostics before composing your email. Nothing is sent until you choose Send in your mail app.";
+"settings_feedback_share_note" = "Mail isn’t configured on this device. Share or save the diagnostics file, then attach it to your email.";
+"settings_feedback_open_mail" = "Open Email";
+"settings_feedback_compose" = "Compose Email…";
+"settings_feedback_mail_failed" = "Couldn’t open the email with its attachment. Check your mail app and try again.";
+"settings_author_words" = "A Word from the Author";
+"settings_author_placeholder" = "Design preview only: a short personal note from the author will appear here.";
+"settings_privacy" = "Privacy";
+"settings_privacy_promise" = "Photos travel only between your own devices and Pbackup has no cloud of its own.";
+"settings_source_licenses" = "Source Code & Licenses";
+"settings_source_code" = "Source Code";
+"settings_source_license_note" = "Pbackup’s source is available under the PolyForm Noncommercial license. It permits noncommercial use; commercial use requires separate permission.";
+"settings_license" = "License";
+"settings_license_online" = "Read License Online";
+
+"updates_not_checked" = "Not checked yet";
+"updates_checking" = "Checking…";
+"updates_up_to_date" = "Up to date";
+"updates_available" = "Update available";
+"updates_check_failed" = "Couldn’t check for updates";
+"settings_rate" = "Rate Pbackup";
+
+/* Photo viewer backup capsule. */
+"photo_viewer_received" = "On the Pixel";
+"photo_viewer_confirming_receipt" = "Waiting for the Pixel to Confirm Receipt";
+"photo_viewer_confirming_photos" = "Waiting for Save Confirmation";
+"photo_viewer_backing_up" = "Backing Up";
+"photo_viewer_not_backed_up" = "Not Backed Up";
+"photo_viewer_failed" = "Backup Failed";
+"photo_viewer_loading" = "Loading…";
+
+"photo_viewer_saved" = "In the Pixel’s Photos";
+"photo_viewer_info_hint" = "Shows the photo’s information";
+
+"photo_viewer_more" = "More";
+
+"photo_viewer_info" = "Info";
+"photo_viewer_info_state" = "Info, %@";
+
+"mac_viewer_position" = "%d of %d";
+
+"folders_inventory_count" = "%ld folders · %@";
+"folders_scope_count" = "%@ · %@";
+"folders_search_results" = "Search results";
+
+"notifications_off" = "Notifications are off";
+
+"notifications_settings_failed" = "Notification settings couldn’t be opened. Try again.";
+
+// First-run waiting and recovery.
+"onboarding_first_saving" = "Pixel received it; saving to Photos…";
+"onboarding_background" = "Continue in the Background";
+"onboarding_pixel_unreachable" = "The Pixel isn’t on the same Wi‑Fi";
+"onboarding_access_limited" = "Only the photos you allow can be backed up. Other photos stay on your iPhone.";
+"onboarding_no_photos" = "No photos to back up yet";
+
+"records_attention_scope" = "%@ · %@ items need you";
+
+"onboarding_first_heading" = "Sending your first photo";
+"onboarding_first_preparing" = "Preparing the photo…";
+"onboarding_first_failed" = "Your first photo didn’t arrive";
+"onboarding_first_save_failed" = "The photo couldn’t be saved to the Pixel’s Photos";
+"onboarding_first_limited" = "Only allowed photos can be backed up";
+"onboarding_first_limited_note" = "Photos you haven’t allowed won’t back up.";
+"onboarding_first_denied" = "Pbackup can’t read your photos yet";
+"onboarding_first_denied_note" = "Allow photo access in Settings to continue.";
+"onboarding_first_incomplete" = "The file wasn’t received in full.";
+
+/* Diagnostics and records browsing. */
+"records_toolbar_attention" = "%1$@ · %2$@ items need you";
+"diagnostics_intro" = "If something goes wrong, send us this file. It contains no photos.";
+"diagnostics_export_contents" = "Activity events, times, jobs and errors · JSON";
+"diagnostics_export_failed" = "Export failed. Tap to retry · JSON";
+"diagnostics_file_saved" = "Exported: %@";
+"records_toolbar_scope" = "%1$@ · %2$@ items";
+"diagnostics_event_sender_started" = "Backup started";
+"diagnostics_event_sender_ready" = "Ready to back up photos";
+"diagnostics_event_source_location_restored" = "Original location restored";
+"diagnostics_event_receiver_started" = "Receiving started";
+"diagnostics_event_settings_changed" = "Settings saved";
+"diagnostics_event_cache_reclaimed" = "Temporary files cleared";
+"diagnostics_event_cache_reclaim_failed" = "Temporary file cleanup failed";
+"diagnostics_event_transfer_received" = "Photo received and verified";
+"diagnostics_event_transfer_queued" = "Photo queued for backup";
+"diagnostics_event_backup_paused" = "Backup paused";
+"diagnostics_event_backup_resumed" = "Backup resumed";
+"diagnostics_event_publication_complete" = "Photo saved to Photos";
+"diagnostics_event_publication_failed" = "Couldn’t save photo to Photos";
+"diagnostics_event_processing_low_space" = "Saving to Photos waiting for space";
+"diagnostics_event_processing_resumed" = "Saving to Photos resumed";
+"diagnostics_event_network" = "Network unavailable";
+"diagnostics_event_capacity" = "Receiving device storage full";
+"diagnostics_event_busy" = "Receiving device busy";
+"diagnostics_event_authentication" = "Device connection needs authentication";
+"diagnostics_event_integrity" = "Photo didn’t arrive in full";
+"diagnostics_event_source_unavailable" = "Original unavailable";
+"diagnostics_event_unsupported" = "Operation unsupported";
+"diagnostics_event_invalid_input" = "Invalid input";
+"diagnostics_event_conflict" = "Another operation is still finishing";
+"diagnostics_event_not_found" = "Item not found";
+"diagnostics_event_storage" = "Storage unavailable";
+"diagnostics_event_cancelled" = "Operation paused";
+"diagnostics_event_internal" = "Operation failed";
+"diagnostics_event_history_unavailable" = "Library change history unavailable";
+"diagnostics_event_low_space" = "Receiving device running low on space";
+"diagnostics_event_local_free_space" = "This device is running low on space";
+"diagnostics_event_local_cache_budget" = "Temporary file budget reached";
+"diagnostics_event_app_background" = "App moved to background";
+"diagnostics_event_app_foreground" = "App moved to foreground";
+"diagnostics_event_background_time_expired" = "Background execution time ended";
+"diagnostics_event_upload_submitted" = "Photo transfer started";
+"diagnostics_event_commit_submitted" = "Checking that the photo arrived in full";
+"diagnostics_event_manifest_submitted" = "Photos selected for backup submitted";
+"diagnostics_event_request_completed" = "Photo transfer completed";
+"diagnostics_event_request_failed" = "Photo couldn’t reach the Pixel";
+"diagnostics_event_request_waiting_network" = "Transfer waiting for network";
+"diagnostics_event_background_events_finished" = "Background events processed";
+"diagnostics_event_background_session_wake" = "Background transfer woke the app";
+"diagnostics_event_processing_wake" = "Background processing started";
+"diagnostics_event_processing_schedule_rejected" = "Background scheduling declined";
+"diagnostics_event_dispatch_waiting" = "Waiting for the next request";
+"diagnostics_event_processing_expired" = "Background scan time ended";
+"diagnostics_event_history_scan_started" = "Started looking through earlier photos";
+"diagnostics_event_history_scan_paused" = "Paused looking through earlier photos";
+"diagnostics_event_history_scan_resumed" = "Resumed looking through earlier photos";
+"diagnostics_event_history_scan_finished" = "Finished looking through earlier photos";
+"diagnostics_event_receiver_address_updated" = "Receiving device address updated";
+"diagnostics_event_bundle_submitted" = "Photo transfer submitted";
+"diagnostics_event_processing_finished" = "Background preparation finished";
+"diagnostics_event_preparation_storage_blocked" = "Photo preparation waiting for space";
+
+
+"onboarding_pixel_photos" = "Pixel Photos";
+
+"diagnostics_export_title" = "Export diagnostics";
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+"diagnostics_recent" = "Recent activity";
+
+"diagnostics_export_action" = "Export";
+"diagnostics_other_activity" = "Other activity";
+"diagnostics_event_originals_reclaimed" = "Saved originals removed from this device";
+"diagnostics_event_relay_originals_reclaimed" = "Saved relay copies removed";
+
+"library_review_selection_title" = "%d Items Selected";
+"library_review_selected" = "Selected";
+"library_review_not_selected" = "Not selected";
+"library_review_backup_count" = "Back Up %d Items";
+
+// Connection access recovery
+"connect_connecting" = "Connecting to your Pixel…";
+"connect_wireless_access" = "Pbackup can’t use the wireless network. In Settings, allow Pbackup to use “Wireless Data”, then try again.";
+"connect_local_access" = "Pbackup can’t access the local network. Turn on “Local Network” in Settings, then try again.";
+"connect_network_unavailable" = "Can’t reach the Pixel. Make sure your iPhone and Pixel are on the same Wi‑Fi, then try again.";
+"connect_failed" = "Couldn’t connect to your Pixel";
+
+"hub_earlier_saved_progress" = "Saved to the Pixel’s Photos: %@ of %@ items";
+
+"hub_earlier_counting" = "Counting earlier photos…";
+"hub_earlier_counted" = "Counting earlier photos: %@ so far";
+
+"hub_earlier_paused" = "Paused";
+
+"hub_earlier_pause" = "Pause";
+
+"hub_earlier_resume" = "Resume";
+
+"hub_not_paired_note_mac" = "Your photos are kept on your Pixel.\nAfter connecting, Pbackup will ask to access your Mac’s photo library.";
+
+
+"onboarding_choose_learn_more" = "Learn About Freeing Up Space";
+
+"onboarding_sender_photos" = "Photo Library";
+
+"settings_third_party_licenses" = "Third-Party Software";
+
+"hub_help_local_network" = "Allow Pbackup in Settings › Privacy & Security › Local Network";
+
+"help2_offline_body_mac" = "Check in this order:\n• Allow Pbackup in System Settings › Privacy & Security › Local Network.\n• Keep Mac and Pixel on the same Wi‑Fi. Guest networks can block the connection.\n• Keep the Pixel on with Pbackup running.\n• If you use a firewall, check that it allows Pbackup. Try again with your VPN off.\n\nNew photos wait and continue automatically when the Pixel is back.";
+
+"help2_faster_body_mac" = "Keep Mac and Pixel on the same Wi‑Fi, with the Pixel plugged in.\n\nKeep your Mac awake and Pbackup running during a large backup. Overview shows progress and lets you pause sending.";
+
+"help2_switch_body_mac" = "Go to Settings › Devices › Connect a Different Pixel. Display the code on your Mac, then scan it with Pbackup on the new Pixel.\n\nPhotos already saved on the old Pixel stay there.";
+
+"help2_some_body_mac" = "Go to Settings › Auto Backup and choose Media Types and Albums.\n\nEarlier Photos on Overview shows the progress of existing work. Manage folder backup scope in Settings › Folders.";
+
+"help2_space_body_mac" = "When your Pixel is almost full, tap “Free up space” in Google Photos on the Pixel to remove photos already backed up to the cloud.\n\nYou can also turn on system Smart Storage in Pbackup › Settings › Storage on the Pixel to handle this automatically.\n\nPhotos on your Mac aren’t affected.";
+
+"help2_stopped_body_mac" = "Overview says why: paused, can’t reach the Pixel, out of space, or no photo access. Follow the action on that card.\n\nQuitting Pbackup stops backups. Open it again to continue.";
+
+"help2_confirm_body_mac" = "Open a photo and click Info to see when it reached the Pixel and when it was saved to the Pixel’s Photos.\n\n“All your photos are in the Pixel’s Photos” on Overview means those photos have been saved there.\n\nGoogle Photos cloud backup happens on the Pixel. Pbackup can’t see it; check Google Photos on the Pixel.";
+
+"help2_missing_body_mac" = "Open Needs You in Backup History to see causes and recovery actions.\n\nPbackup can only back up photos it may read. Manage photo access in System Settings › Privacy & Security › Photos. For an unavailable folder, check that its external drive is connected.";
+
+"hub_earlier_waiting_confirmation" = "Waiting for the Pixel to confirm they’re in Photos";
+
+"device_connection_unknown" = "Connection not checked";
+
+"hub_help_local_network_mac" = "Allow Pbackup in System Settings › Privacy & Security › Local Network, and make sure the firewall allows it.";
+
+"onboarding_photos_body" = "Photo access lets you back up the photos and videos you choose to your Pixel.";
+
+"folders_location" = "Location";
+
+"folders_rules_all" = "All supported photos and videos";
+
+"folders_rules_count" = "%d include rules · %d skip rules";
+
+"updates_background" = "Checks for updates in the background";
+
+"about_tagline" = "Back up photos to your own Pixel";
+
+"settings_third_party_unavailable" = "Third-party software couldn’t be loaded. Reopen this page to try again.";
+
+"hub_problem_review_action" = "Review";
+
+"hub_caught_up_new" = "New photos are saved to your Pixel’s Photos";
+"hub_caught_up_chosen" = "Everything you chose is in your Pixel’s Photos";
+"hub_earlier_not_started" = "Earlier photos aren’t backed up yet";
+"hub_earlier_not_started_note" = "They follow your Auto Backup choices and finish in the background.";
+"hub_earlier_start" = "Back Up";
+"onboarding_notify_question" = "Turn on backup notifications?";
+
+"library_preview_icloud_failed" = "This photo couldn’t be loaded from iCloud.";
+
+"library_filter_empty" = "No Photos Match";
+
+"library_filter_empty_note" = "Try another filter.";
+
+"library_filter_show_all" = "Show All Photos";
+
+"onboarding_photos_denied" = "Pbackup can’t see your photos. Allow access in Settings to back them up.";
+
+"onboarding_first_progress" = "Sending · %1$@ of %2$@";
+
+"library_deleted_title" = "Deleted from this iPhone";
+
+"library_deleted_saved_note" = "The backup on your Pixel is still there.";
+
+"grid_filter_show" = "Show";
+"grid_filter_type" = "Type";
+"grid_filter_all_types" = "All Types";
+"grid_filter_all" = "All";
+
+"grid_filter_bursts" = "Bursts";
+
+"folders_search_folders" = "Search Folders";
+"folders_overview_count" = "%ld folders";
+"grid_updated_date" = "Updated %@";
+"grid_selected_count" = "%ld selected";
+"folders_no_photos" = "No Photos";
+"folders_all_photos" = "All Folder Photos";
+"folders_back_overview" = "Back to Folders";
+
+"mac_library_period_years" = "Years";
+"mac_library_period_months" = "Months";
+
+"grid_footer_photo" = "%@ photo";
+"grid_footer_photos" = "%@ photos";
+"grid_footer_video" = "%@ video";
+"grid_footer_videos" = "%@ videos";
+"grid_footer_receiver" = "To %@";
+
+"grid_info_multiple_note" = "Select one photo to see its details.";
+
+"settings_photo_library" = "Photo Library";
+
+
+
+
+"notifications_requesting" = "Requesting Notification Permission";
+/* Subscription supporting views. Store prices and dates are injected. */
+"subscription_title" = "Subscription";
+"subscription_offer_headline" = "Keep New Photos Backed Up";
+"subscription_offer_benefit" = "Back up original photos and videos automatically, with no item limit.";
+"subscription_subscribe" = "Subscribe";
+"subscription_monthly_price" = "%@ per month";
+"subscription_renewal_note" = "Apple bills the full price shown. Renews automatically unless canceled in Apple Account settings.";
+"subscription_restore" = "Restore Purchases";
+"subscription_privacy" = "Privacy Policy";
+"subscription_terms" = "Terms of Use";
+"subscription_retry" = "Try Again";
+"subscription_price_unavailable" = "The subscription price is unavailable.";
+"subscription_price_retry_note" = "Try again to see the current price before subscribing.";
+"subscription_state_active" = "Pro Is Active";
+"subscription_state_renewalOff" = "Automatic Renewal Is Off";
+"subscription_state_expired" = "Pro Has Expired";
+"subscription_state_unavailable" = "Subscription Status Is Unavailable";
+"subscription_state_pending" = "Your Purchase Is Pending";
+"subscription_state_error" = "Your Purchase Didn’t Complete";
+"subscription_note_active" = "Keep backing up original photos and videos with no item limit.";
+"subscription_note_renewalOff" = "You can keep backing up until the end of your current subscription period.";
+"subscription_note_expired" = "Subscribe to resume your unfinished backups.";
+"subscription_note_unavailable" = "Your subscription couldn’t be checked. Try again when you’re connected.";
+"subscription_note_pending" = "Apple is still confirming your purchase. You can check again later.";
+"subscription_note_error" = "The purchase couldn’t be completed. Try again or restore an existing purchase.";
+"subscription_manage" = "Manage Subscription";
+"subscription_view_offer" = "View Subscription";
+"subscription_check_status" = "Check Status";
+"subscription_access_until" = "Access Ends";
+"subscription_renews_on" = "Renews On";
+"subscription_monthly_plan" = "Monthly Plan";
+"subscription_expired_continuity" = "Backup is paused. Backed-up content and progress are kept.";
+"subscription_catalog_title" = "Catalog Simulation";
+"subscription_catalog_purchase" = "This is a visual review. No Apple purchase is opened and no subscription is created.";
+"subscription_catalog_restore" = "This is a simulated restoration. No Apple account or purchase history is accessed.";
+"subscription_catalog_status" = "This is a simulated status action. Apple account settings are not opened.";
+"subscription_catalog_legal" = "This is a visual review. Legal destinations will be supplied by the app host.";
+"subscription_summary_checking" = "Checking";
+"subscription_summary_active" = "Active";
+"subscription_summary_renewalOff" = "Renewal Off";
+"subscription_summary_expired" = "Expired";
+"subscription_summary_unavailable" = "Unavailable";
+"subscription_summary_pending" = "Pending";
+"subscription_summary_error" = "Not Completed";
+"subscription_state_checking" = "Checking Your Subscription";
+"subscription_note_checking" = "Your current subscription details will appear here when they’re confirmed.";
+"subscription_starting_purchase" = "Purchasing";
+"subscription_restoring" = "Restoring purchases…";
+"subscription_restore_empty" = "No active subscription was found. You can try another Apple account or subscribe.";
+"subscription_restore_failed" = "Purchases couldn’t be restored. Check your connection and try Restore Purchases again.";
+"subscription_catalog_reload" = "This is a simulated price reload. No Apple purchase is opened.";
+
+/* Pro identity and its canonical Settings entry. */
+"subscription_pro_title" = "Pbackup Pro";
+"subscription_pro_short" = "Pro";
+"subscription_view_pro" = "View Pro";
+"subscription_settings_value" = "Automatic backup for original photos and videos, with no item limit.";
+"subscription_benefit_automatic" = "New Photos Back Up Quietly";
+"subscription_state_notSubscribed" = "Not Subscribed";
+"subscription_summary_notSubscribed" = "Not Subscribed";
+"subscription_note_notSubscribed" = "Choose a monthly or annual plan when you’re ready.";
+"subscription_access_ended" = "Access Ended";
+"subscription_state_welcome" = "Your Free Period Is Active";
+"subscription_summary_welcome" = "Free Access";
+"subscription_note_welcome" = "Your first 7 days are free. When they end, you won’t be charged.";
+"subscription_welcome_until" = "Welcome Week Ends";
+"subscription_subscribe_continue" = "Subscribe & Continue";
+
+"subscription_benefit_live" = "Keep Live Photos Moving";
+
+"subscription_benefit_live_note" = "Back up originals and motion clips together to Pixel.";
+
+"subscription_benefit_automatic_note" = "Choose what to back up once. No need to repeat the steps every day.";
+
+"subscription_benefit_earlier" = "Back Up Your Whole Photo Library";
+
+"subscription_benefit_earlier_note" = "No item limit. Transfer in batches and continue after interruptions.";
+
+"subscription_benefit_folders" = "Import from Folders, Drives and NAS";
+
+"subscription_benefit_folders_note" = "On Mac, import photos and videos from folders, external drives, SD cards and mounted NAS storage.";
+
+"subscription_plan_includes" = "Original-quality transfers · No item or transfer quota";
+
+
+"subscription_benefit_background" = "Transfer While You Do Other Things";
+
+"subscription_benefit_background_note" = "You can leave the backup page and spend your time elsewhere.";
+
+"subscription_entry_upgrade" = "Upgrade";
+
+"hub_earlier_count_retained" = "%@ items counted";
+
+"subscription_testing_title" = "StoreKit Testing";
+"subscription_testing_note" = "This isolated app uses local StoreKit testing. Start it from the configured Xcode scheme. Transactions are managed in Xcode; these controls only change complimentary access.";
+"subscription_testing_environment" = "Local purchasing";
+"subscription_testing_ready" = "Available";
+"subscription_testing_missing" = "Unavailable — run from Xcode";
+"subscription_testing_welcome" = "Start 7-day complimentary access";
+"subscription_testing_expired" = "Expire complimentary access";
+"subscription_testing_reset" = "Reset complimentary access";
+
+"subscription_annual_plan" = "Annual Plan";
+"subscription_annual_price" = "%@ per year";
+"subscription_annual_equivalent" = "Equivalent to %@ per month";
+"subscription_annual_savings" = "Recommended · Save %@";
+"subscription_state_testAccess" = "Pro is included";
+"subscription_summary_testAccess" = "Included";
+"subscription_note_testAccess" = "This test build includes Pro without a subscription.";
+"trip_minutes %lld" = "%lld min";
+"trip_delta" = "Offset in minutes (±1560)";
+"trip_clear" = "Remove rule";
+"trip_cancel" = "Cancel";
+"trip_clock" = "Trip city and time";
+"trip_first" = "First day";
+"trip_last" = "Last day";
+"trip_city" = "Destination";
+"trip_select" = "Choose city…";
+"trip_search" = "Search cities or time zones";
+"trip_all" = "All dates";
+"trip_fill" = "Fill missing GPS with approximate city center";
+"trip_correct" = "Adjust capture time";
+"trip_local" = "Use camera clock as destination time";
+"trip_local_help" = "Only use this when the JPEG clock or DJI filename already shows the correct local time. Ambiguous or missing times are skipped.";
+"trip_note" = "Applies to newly prepared standalone JPEG, MP4 and MOV copies on an updated Pixel. Dates use the destination zone or UTC without a city. Existing GPS, original files and queued backups stay unchanged. Approximate coordinates travel with shared copies.";
+"trip_preview" = "Preview";
+"trip_sample" = "Sample of up to 20 indexed files, including past backups";
+"trip_empty" = "No samples yet. You can save this rule for future imports.";
+"trip_if_missing" = "Add city if GPS is missing";
+"trip_unchanged" = "No changes";
+"trip_save" = "Apply";
+"trip_mixed" = "Multiple locations";
+"trip_saved %lld" = "%lld assigned";
+"trip_scan" = "Match locations…";
+"trip_replace_files" = "Applying a city to this folder replaces individual location assignments.";
+"trip_replace_city" = "Applying these locations turns off folder-wide location fill.";
+"trip_no_match_clock" = "Time correction is active. Only manual assignments are available.";
+"trip_stats %lld %lld %lld" = "%lld reference photos · %lld assigned · %lld unassigned";
+"trip_unreadable %lld" = "Skipped %lld unreadable files";
+"trip_filter" = "Filter by filename or path";
+"trip_unmatched" = "Unassigned only";
+"trip_blank" = "No suggestion";
+"trip_select_visible" = "Select visible files";
+"trip_assign %lld" = "Set city for %lld…";
+"trip_skip" = "Leave blank";
+"trip_scan_help" = "Uses nearby geotagged photos in this folder. Select a range with Shift to assign a city. Only the listed file versions receive approximate coordinates when newly backed up. Existing GPS takes priority. Shared copies include coordinates.";
+"trip_no_files" = "No eligible files awaiting backup. Scan the folder before starting backup.";
+"trip_scanning" = "Checking capture times and GPS…";
+"trip_clear_all" = "Clear saved locations";

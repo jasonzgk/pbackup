@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diag_intro">If something goes wrong, send us this file. It contains no photos.</string>
+    <string name="diag_export">Export diagnostics</string>
+    <string name="diag_contents">Receiver log and Photos saving records · JSON</string>
+    <string name="diag_saved">Saved %1$s</string>
+    <string name="diag_failed">Couldn’t save the report. Tap to retry.</string>
+    <string name="diag_exporting">Saving report…</string>
+    <string name="diag_loading">Reading recent activity…</string>
+    <string name="diag_empty">No activity yet</string>
+    <string name="diag_read_failed">Couldn’t read recent activity. Open this page again to retry.</string>
+    <string name="diag_unknown_time">Time not recorded</string>
+    <string name="diag_other">Event recorded</string>
+    <string name="diag_event_receiver_started">Receiving started</string>
+    <string name="diag_event_settings_changed">Settings saved</string>
+    <string name="diag_event_transfer_received">Photo received</string>
+    <string name="diag_event_publication_complete">Photo saved</string>
+    <string name="diag_event_publication_failed">Couldn’t save photo</string>
+    <string name="diag_event_processing_low_space">Photos waiting for storage space</string>
+    <string name="diag_event_processing_resumed">Saving to Photos resumed</string>
+    <string name="diag_event_originals_reclaimed">BackupDuck’s original copies removed</string>
+    <string name="diag_event_original_archive_verified">Photo originals kept safely on the Pixel</string>
+    <string name="diag_event_network">Network unavailable</string>
+    <string name="diag_event_capacity">Storage full</string>
+    <string name="diag_event_integrity">Photo not received in full</string>
+    <string name="diag_event_cache_reclaimed">Temporary files removed</string>
+    <string name="diag_event_cache_reclaim_failed">Couldn’t remove temporary files</string>
+    <string name="diag_recent">Recent activity</string>
+</resources>

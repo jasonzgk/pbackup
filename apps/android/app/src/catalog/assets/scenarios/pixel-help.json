@@ -1,0 +1,12 @@
+{
+  "id": "pixel.help",
+  "extends": "base",
+  "page": "settings",
+  "surface": "help",
+  "title": "Help by task and problem",
+  "expect": [
+    "Compact Material app bar with search. Search matches localized titles and article text.",
+    "Four task topics and five problem topics open short read-only articles; Back preserves search and scroll.",
+    "No results is neutral; clearing search restores both groups."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "receiver.unpaired",
+  "page": "settings",
+  "title": "First run: no receiver yet",
+  "extends": "base",
+  "pairing": null,
+  "expect": [
+    "Settings › Devices shows the current unpaired empty state with one Connect a Pixel action.",
+    "Connect opens the current native flow; no failed connection is invented."
+  ],
+  "actions": [
+    {
+      "action": "Choose Connect a Pixel",
+      "result": "The current Connect flow opens; existing pairing is retained until another connection is confirmed."
+    }
+  ],
+  "step": "devices"
+}

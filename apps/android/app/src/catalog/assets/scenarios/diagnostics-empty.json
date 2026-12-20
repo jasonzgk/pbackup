@@ -1,0 +1,11 @@
+{
+  "id": "diagnostics.empty",
+  "extends": "diagnostics.base",
+  "page": "settings",
+  "surface": "diagnostics",
+  "core": {
+    "receiver_logs": {
+      "value": []
+    }
+  }
+}

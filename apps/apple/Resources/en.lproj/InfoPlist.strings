@@ -1,0 +1,5 @@
+"CFBundleDisplayName" = "Pbackup";
+"CFBundleName" = "Pbackup";
+"NSPhotoLibraryUsageDescription" = "Pbackup reads your photos and sends them straight to your Pixel, never through our servers.";
+"NSLocalNetworkUsageDescription" = "Pbackup finds your Pixel on your Wi‑Fi and sends photos to it directly.";
+"NSCameraUsageDescription" = "Pbackup uses the camera only to scan your Pixel's code.";

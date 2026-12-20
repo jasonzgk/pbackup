@@ -1,0 +1,48 @@
+{
+  "id": "pixel.storage-on",
+  "page": "storage",
+  "title": "Storage, automatic cleanup on with recorded result",
+  "extends": "pixel.storage",
+  "prefs": {
+    "photos_cleanup": {
+      "enabled": true,
+      "account": "catalog-synthetic-digest",
+      "last_freed_bytes": 2300000000,
+      "last_completed_at": 1792454400000
+    }
+  },
+  "expect": [
+    "Auto Cleanup is on with a neutral Experimental label and the same action phrase as when off. Last freed 2.3 GB · Oct 20 is appended to the section footnote from seeded completion facts, not a live cleanup or cloud inference.",
+    "All temporary-file categories measure 0 B, so their rows, section heading and notes are hidden. The free-after-saving switch remains the first row of the automatic group; its footnote is followed by the standard gap before Free up space now.",
+    "The legend omits BackupDuck's measured-zero category, leaving Photos and other space on one line when they fit."
+  ],
+  "core": {
+    "receiver_settings": {
+      "value": {
+        "settings": {
+          "receiver_budget_bytes": 21474836480,
+          "min_free_bytes": 2147483648,
+          "receiver_relay": true
+        },
+        "counts": {
+          "total": 1284,
+          "published": 1284,
+          "failed": 0
+        },
+        "free_bytes": 6657199308
+      }
+    },
+    "receiver_storage_breakdown": {
+      "value": {
+        "own_copy_bytes": 0,
+        "ready_bytes": 0,
+        "partial_bytes": 0,
+        "converted_original_bytes": 0,
+        "pending_bytes": 0,
+        "other_original_bytes": 0,
+        "reclaimable_bytes": 0,
+        "free_bytes": 6657199308
+      }
+    }
+  }
+}

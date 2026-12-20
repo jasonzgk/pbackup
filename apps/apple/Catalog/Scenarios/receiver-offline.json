@@ -1,0 +1,16 @@
+{
+  "id": "receiver.offline",
+  "page": "settings",
+  "title": "Paired, receiver not reachable",
+  "extends": "base-paired",
+  "core": {
+    "check_pairing": {
+      "error": "network"
+    }
+  },
+  "expect": [
+    "Settings › Devices retains the saved Pixel identity and recorded backup counts.",
+    "The device is unreachable; switching Pixel opens the current Connect flow."
+  ],
+  "step": "devices"
+}
