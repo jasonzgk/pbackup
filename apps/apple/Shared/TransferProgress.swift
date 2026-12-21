@@ -73,7 +73,7 @@ struct TaskProgressTracker {
   private var smoothedBytesPerSecond: Double?
   private var lastSampleAt: Date?
   private let windowSeconds: TimeInterval = 5.0
-  private let staleSeconds: TimeInterval = 4.0
+  private let staleSeconds: TimeInterval = 6.0
 
   mutating func update(taskID: Int, attempt: NativeAttempt, sent: Int64, expected: Int64,
     phase: String, baseline: UInt64, now: Date = Date()) {
@@ -114,15 +114,16 @@ struct TaskProgressTracker {
 
   mutating func remove(taskID: Int) {
     entries.removeValue(forKey: taskID)
-    if entries.isEmpty {
-      samples.removeAll()
-      smoothedBytesPerSecond = nil
-      lastSampleAt = nil
-    }
+  }
+
+  mutating func resetSpeed() {
+    samples.removeAll()
+    smoothedBytesPerSecond = nil
+    lastSampleAt = nil
   }
 
   func bytesPerSecond(now: Date = Date()) -> Double? {
-    guard !entries.isEmpty, let last = lastSampleAt,
+    guard let last = lastSampleAt,
       now.timeIntervalSince(last) <= staleSeconds,
       let rate = smoothedBytesPerSecond, rate >= 1024 else { return nil }
     return rate

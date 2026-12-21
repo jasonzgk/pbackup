@@ -107,7 +107,7 @@ struct FolderDeliveryProgress: Decodable, Equatable {
   @Published var compressionFailures: [CompressionFailureEntry] = []
   @Published var pendingDropCount: Int = 0
   private var compressionMonitorLoop: Task<Void, Never>?
-  private var drainingPendingDrops = false
+  @Published private(set) var drainingPendingDrops = false
   private static let notifiedFailuresKey = "pbackup.notifiedCompressionFailures.v1"
   private var notifiedCompressionFailures: Set<String> = Set(
     UserDefaults.standard.stringArray(forKey: "pbackup.notifiedCompressionFailures.v1") ?? []
@@ -125,12 +125,38 @@ struct FolderDeliveryProgress: Decodable, Equatable {
     switch status {
     case .backingUp, .caughtUp, .empty:
       guard let receiver = backup.pairing?.receiverID else { return status }
+      if activeCompressionFilename != nil || pendingDropCount > 0 || drainingPendingDrops {
+        return .backingUpWithoutTotal
+      }
       let preparing = sources.contains { source in
-        source.receiver == receiver && source.pendingControl == nil && hasPendingPreparation(source.id)
+        hasActiveFolderWork(source, receiver: receiver)
       }
       return preparing ? .backingUpWithoutTotal : status
     default: return status
     }
+  }
+  var compressionActivityLine: String? {
+    guard let name = activeCompressionFilename, !name.isEmpty else { return nil }
+    if let pct = activeCompressionPercent {
+      return "Compressing \(name) (\(pct)%)…"
+    }
+    return "Compressing \(name)…"
+  }
+  var betweenBatchesActivityLine: String {
+    if pendingDropCount > 0 || drainingPendingDrops {
+      return "Preparing next batch…"
+    }
+    let receiver = backup.pairing?.receiverID
+    let activeSources = sources.filter { source in
+      source.receiver == receiver && source.pendingControl == nil
+    }
+    if activeSources.contains(where: { phases[$0.id] == "folder_cache_wait" }) {
+      return "Waiting for staging space…"
+    }
+    if activeSources.contains(where: { phases[$0.id] == "folder_scanning" || scan == $0.id }) {
+      return "Scanning folders…"
+    }
+    return "Preparing next batch…"
   }
   var hubDeliveryRequest: FolderDeliveryRequest? {
     guard let receiver = backup.pairing?.receiverID else { return nil }
@@ -216,8 +242,8 @@ struct FolderDeliveryProgress: Decodable, Equatable {
       observedGlobalAutoBackup = backup.autoBackup
       loop = Task { [weak self] in
         while !Task.isCancelled {
-          await self?.tick()
-          try? await Task.sleep(nanoseconds: 1_000_000_000)
+          let active = await self?.tick() ?? false
+          try? await Task.sleep(nanoseconds: active ? 150_000_000 : 1_000_000_000)
         }
       }
     } catch { loaded = true; loadFailed = true; self.error = error.localizedDescription }
@@ -635,7 +661,31 @@ struct FolderDeliveryProgress: Decodable, Equatable {
     if phases[id] != phase { phases[id] = phase }
   }
   private func hasPendingPreparation(_ id: String) -> Bool {
-    phases[id] == "folder_preparing" || phases[id] == "folder_cache_wait"
+    switch phases[id] {
+    case "folder_preparing", "folder_cache_wait", "folder_queue_wait", "folder_settling":
+      return true
+    default:
+      return false
+    }
+  }
+  private func hasActiveFolderWork(_ source: FolderSource, receiver: String) -> Bool {
+    guard source.receiver == receiver, source.pendingControl == nil else { return false }
+    if hasPendingPreparation(source.id) { return true }
+    let activeScope = source.manualActive || (source.automaticActive && backup.autoBackup)
+    guard activeScope else { return false }
+    if phases[source.id] == "folder_scanning" || scan == source.id {
+      return source.manualActive || (facts[source.id]?.not_backed_up ?? 0) > 0
+    }
+    let terminalOrBlocked: Set<String> = [
+      "folder_up_to_date", "folder_attention", "folder_offline",
+      "folder_manual_idle", "folder_paused", "backup_paused",
+      "waiting_for_wifi", "folder_scan_failed", "folder_action_failed",
+      "folder_pair_first", "folder_receiver_changed",
+    ]
+    if let phase = phases[source.id], terminalOrBlocked.contains(phase) {
+      return false
+    }
+    return (facts[source.id]?.not_backed_up ?? 0) > 0
   }
   private func markOffline(_ id: String) {
     setPhase(id, "folder_offline")
@@ -646,15 +696,17 @@ struct FolderDeliveryProgress: Decodable, Equatable {
     watches[id] = nil
     if actionMessages[id] != nil { actionMessages[id] = nil }
   }
-  private func tick() async {
-    guard backup.ready else { return }
+  @discardableResult private func tick() async -> Bool {
+    guard backup.ready else { return false }
+    var didWork = false
     if let id = scan {
       do {
-        if sources.first(where: { $0.id == id })?.pendingControl != nil { return }
+        if sources.first(where: { $0.id == id })?.pendingControl != nil { return false }
         guard let source = sources.first(where: { $0.id == id }), (try? url(source)) != nil else {
           throw Bridge.Failure(code: "source_unavailable")
         }
         for _ in 0..<4 {
+          didWork = true
           let summary = try JSONDecoder().decode(FolderSummary.self, from: await call(["action": "step"]))
           if summaries[id] != summary { summaries[id] = summary }
           if !summary.scanning {
@@ -686,10 +738,25 @@ struct FolderDeliveryProgress: Decodable, Equatable {
         }
       }
     }
-    guard !sources.isEmpty else { return }
-    lastTurn = (lastTurn + 1) % sources.count
-    let source = sources[lastTurn]
-    guard !savingRules.contains(source.id), source.pendingControl == nil else { return }
+    guard !sources.isEmpty else { return didWork }
+    var chosen: FolderSource?
+    for _ in 0..<sources.count {
+      lastTurn = (lastTurn + 1) % sources.count
+      let candidate = sources[lastTurn]
+      guard !savingRules.contains(candidate.id), candidate.pendingControl == nil else { continue }
+      let dueScan = dirty.contains(candidate.id) || (candidate.automatic && Date().timeIntervalSince(candidate.lastCheck ?? .distantPast) > (watches[candidate.id]?.active == true ? 3600 : 60))
+      let enabled = candidate.manualActive || (candidate.automaticActive && backup.autoBackup)
+      let hasRetries = !(candidate.retryPaths ?? []).isEmpty
+      if enabled || dueScan || hasRetries {
+        chosen = candidate
+        break
+      }
+      if phases[candidate.id] != "folder_manual_idle" && phases[candidate.id] != "folder_offline" {
+        chosen = candidate
+        break
+      }
+    }
+    guard let source = chosen else { return didWork }
     var currentEntry: FolderEntry?
     var companionEntry: FolderEntry?
     do {
@@ -704,7 +771,7 @@ struct FolderDeliveryProgress: Decodable, Equatable {
           if actionMessages[source.id] == "folder_check_requested" { actionMessages[source.id] = "folder_check_running" }
         }
       }
-      if scan == source.id { return }
+      if scan == source.id { return true }
       await readDates(source, root: root)
       let targetReceiver = backup.pairing?.receiverID ?? ""
       let selectedPending = (try? JSONDecoder().decode(Bool.self, from: await call(["action": "selected_pending", "source": source.id, "receiver": targetReceiver]))) ?? false
@@ -712,25 +779,25 @@ struct FolderDeliveryProgress: Decodable, Equatable {
       let retryPath = retries.isEmpty ? nil : retries[(retryTurn[source.id] ?? 0) % retries.count]
       if retryPath != nil { retryTurn[source.id] = (retryTurn[source.id] ?? 0) + 1 }
       let enabled = source.manualActive || source.automaticActive && backup.autoBackup
-      guard enabled || retryPath != nil || selectedPending else { setPhase(source.id, "folder_manual_idle"); return }
-      guard let receiver = backup.pairing?.receiverID else { setPhase(source.id, "folder_pair_first"); return }
-      guard source.receiver == receiver || source.receiver == nil else { setPhase(source.id, "folder_receiver_changed"); return }
+      guard enabled || retryPath != nil || selectedPending else { setPhase(source.id, "folder_manual_idle"); return didWork }
+      guard let receiver = backup.pairing?.receiverID else { setPhase(source.id, "folder_pair_first"); return didWork }
+      guard source.receiver == receiver || source.receiver == nil else { setPhase(source.id, "folder_receiver_changed"); return didWork }
       if source.receiver == nil, let i = sources.firstIndex(where: { $0.id == source.id }) { sources[i].receiver = receiver; save() }
       if source.baselinePending {
-        guard source.lastCheck != nil else { return }
+        guard source.lastCheck != nil else { return didWork }
         var command: [String: Any] = ["action": "baseline", "source": source.id, "receiver": "@baseline"]
         if let cutoff = source.baselineCutoffMS { command["max_created_ms"] = cutoff }
         _ = try await call(command)
         if let i = sources.firstIndex(where: { $0.id == source.id }) { sources[i].baselinePending = false; save() }
-        return
+        return true
       }
-      guard !backup.executionBlocked else { setPhase(source.id, "backup_paused"); return }
+      guard !backup.executionBlocked else { setPhase(source.id, "backup_paused"); return didWork }
       guard backup.summary.queued + backup.summary.running + backup.summary.waiting < 16 else {
         // The queue limit does not invalidate work already observed at the source.
         if !hasPendingPreparation(source.id) { setPhase(source.id, "folder_queue_wait") }
-        return
+        return didWork
       }
-      guard await backup.canPrepareForReceiver() else { setPhase(source.id, "waiting_for_wifi"); return }
+      guard await backup.canPrepareForReceiver() else { setPhase(source.id, "waiting_for_wifi"); return didWork }
       var candidateCommand: [String: Any] = ["action": "candidates", "source": source.id, "receiver": receiver]
       if let retryPath { candidateCommand["relative"] = retryPath }
       let manualCutoff = source.automatic ? nil : source.manualCutoffMS
@@ -745,7 +812,7 @@ struct FolderDeliveryProgress: Decodable, Equatable {
       }
       if let retryPath, entries.isEmpty {
         if let states = try? await states(source.id, relatives: [retryPath]), states[retryPath] != nil, states[retryPath] != "excluded" {
-          clearIssue(source.id, retryPath); save(); return
+          clearIssue(source.id, retryPath); save(); return true
         }
         do { _ = try await call(["action": "entry", "source": source.id, "relative": retryPath]) }
         catch let failure as Bridge.Failure where failure.code == "not_found" {
@@ -759,23 +826,23 @@ struct FolderDeliveryProgress: Decodable, Equatable {
           candidateCommand.removeValue(forKey: "relative")
           if let manualCutoff { candidateCommand["max_created_ms"] = manualCutoff }
           entries = try JSONDecoder().decode([FolderEntry].self, from: await call(candidateCommand))
-        } else { setPhase(source.id, "folder_settling"); return }
+        } else { setPhase(source.id, "folder_settling"); return didWork }
       }
-      if entries.isEmpty, Date().timeIntervalSince(source.lastCheck ?? .distantPast) < 12 { setPhase(source.id, "folder_settling"); return }
+      if entries.isEmpty, Date().timeIntervalSince(source.lastCheck ?? .distantPast) < 12 { setPhase(source.id, "folder_settling"); return didWork }
       guard let entry = entries.first(where: { selectedPaths.contains($0.relative) || retries.contains($0.relative) || source.issues[$0.relative] != $0.revision }) else {
         var pendingCommand: [String: Any] = ["action": "pending", "source": source.id, "receiver": receiver]
         if let manualCutoff { pendingCommand["max_created_ms"] = manualCutoff }
         let pendingData = try await call(pendingCommand)
         let pending = (try JSONSerialization.jsonObject(with: pendingData) as? [String: Int])?["count"] ?? 0
-        if pending > 0 { setPhase(source.id, "folder_cache_wait"); return }
+        if pending > 0 { setPhase(source.id, "folder_cache_wait"); return didWork }
         setPhase(source.id, source.issues.isEmpty ? "folder_up_to_date" : "folder_attention")
         if entries.isEmpty, !source.automatic, Date().timeIntervalSince(source.lastCheck ?? .distantPast) > 12, let i = sources.firstIndex(where: { $0.id == source.id }) { sources[i].enabled = false; save() }
-        return
+        return didWork
       }
       currentEntry = entry
       setPhase(source.id, "folder_preparing")
       let entryCutoff = entry.relative == retryPath || selectedPaths.contains(entry.relative) ? nil : manualCutoff
-      guard !backup.executionBlocked else { setPhase(source.id, "backup_paused"); return }
+      guard !backup.executionBlocked else { setPhase(source.id, "backup_paused"); return didWork }
       let prepared = try await FolderMedia.prepare(root: root, entry: entry) { relative in
         guard !self.backup.executionBlocked else { return false }
         var eligibility: [String: Any] = ["action": "eligible", "source": source.id, "relative": relative]
@@ -800,7 +867,7 @@ struct FolderDeliveryProgress: Decodable, Equatable {
       guard !backup.executionBlocked, backup.pairing?.receiverID == receiver,
         let latest = sources.first(where: { $0.id == source.id }),
         latest.pendingControl == nil,
-        latest.manualActive || latest.automaticActive && backup.autoBackup || selectedPending || (latest.retryPaths ?? []).contains(entry.relative) else { return }
+        latest.manualActive || latest.automaticActive && backup.autoBackup || selectedPending || (latest.retryPaths ?? []).contains(entry.relative) else { return didWork }
       if prepared.paired == nil, TripClock.types.contains(primary.media_type) {
         var values = latest.tripClock?.adjust(prepared.metadata, relative: primary.relative,
           photo: primary.media_type == "image/jpeg", wall: prepared.wallTime, located: prepared.located) ?? prepared.metadata
@@ -817,13 +884,14 @@ struct FolderDeliveryProgress: Decodable, Equatable {
       if let paired = prepared.paired { clearIssue(source.id, paired) }
       save()
       await backup.refresh(); await BackgroundTransfer.shared.kick()
+      return true
     } catch FolderMediaError.changed {
-      guard (try? url(source)) != nil else { markOffline(source.id); return }
+      guard (try? url(source)) != nil else { markOffline(source.id); return didWork }
       dirty.insert(source.id); debounce[source.id] = Date().addingTimeInterval(12)
       setPhase(source.id, "folder_settling")
     } catch let failure as Bridge.Failure {
-      if backup.executionBlocked { setPhase(source.id, "backup_paused"); return }
-      guard failure.code != "source_unavailable", (try? url(source)) != nil else { markOffline(source.id); return }
+      if backup.executionBlocked { setPhase(source.id, "backup_paused"); return didWork }
+      guard failure.code != "source_unavailable", (try? url(source)) != nil else { markOffline(source.id); return didWork }
       if failure.code == "capacity" {
         for entry in [currentEntry, companionEntry].compactMap({ $0 }) {
           _ = try? await call(["action": "defer", "source": source.id, "relative": entry.relative, "revision": entry.revision])
@@ -831,13 +899,13 @@ struct FolderDeliveryProgress: Decodable, Equatable {
       }
       if failure.code == "conflict" {
         dirty.insert(source.id); debounce[source.id] = Date().addingTimeInterval(12)
-        setPhase(source.id, "folder_settling"); return
+        setPhase(source.id, "folder_settling"); return didWork
       }
       if failure.code == "unsupported" || failure.code == "invalid" { await ignore(source, entry: currentEntry, reason: "invalid_media", detail: failure.localizedDescription) }
       setPhase(source.id, failure.code == "capacity" ? "folder_cache_wait" :
         sources.first(where: { $0.id == source.id })?.issues.isEmpty == false ? "folder_attention" : "folder_action_failed")
     } catch {
-      guard (try? url(source)) != nil else { markOffline(source.id); return }
+      guard (try? url(source)) != nil else { markOffline(source.id); return didWork }
       let failure = error as NSError
       let permission = (failure.domain == NSCocoaErrorDomain && failure.code == NSFileReadNoPermissionError)
         || (failure.domain == NSPOSIXErrorDomain && failure.code == 13)
@@ -845,6 +913,7 @@ struct FolderDeliveryProgress: Decodable, Equatable {
         detail: error is FolderMediaError ? nil : error.localizedDescription)
       setPhase(source.id, sources.first(where: { $0.id == source.id })?.issues.isEmpty == false ? "folder_attention" : "folder_action_failed")
     }
+    return didWork
   }
   private func ignore(_ source: FolderSource, entry: FolderEntry?, reason: String, detail: String?) async {
     guard let entry, let i = sources.firstIndex(where: { $0.id == source.id }) else { return }

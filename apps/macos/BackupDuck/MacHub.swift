@@ -104,7 +104,7 @@ struct MacHub: View {
         : model.hubProgress
       let effectiveNote: Text? = showsFolderProgress
         ? folderProgressNote(folderProgress, checkingScope: request != nil && folderProgress == nil, active: activeTransfer)
-        : activeTransfer.map { Text(verbatim: activeTransferLine($0)).monospacedDigit() }
+        : Text(verbatim: liveActivityLine(active: activeTransfer)).monospacedDigit()
       DuckStateCard(symbol: "arrow.up.circle.fill", tone: DuckRole.accent,
         title: Text(verbatim: backupTitle(title, eta: totalETA)),
         note: effectiveNote,
@@ -132,28 +132,39 @@ struct MacHub: View {
     let currentRemaining: UInt64
     let queueRemaining: UInt64
     let remainingCount: Int
+    let isQueuedFallback: Bool
+  }
+
+  private func jobFilename(_ job: BackupJob) -> String {
+    job.asset.resources.first?.filename
+      ?? job.asset.metadata?["relative_path"].map { URL(fileURLWithPath: $0).lastPathComponent }
+      ?? job.asset.source_id
   }
 
   private func activeTransferSummary() -> ActiveTransferSummary? {
     let targetReceiver = model.pairing?.receiverID
-    let receiverJobs = model.jobs.filter {
+    let sourcePool = model.activeJobs.isEmpty ? model.jobs : model.activeJobs
+    let receiverJobs = sourcePool.filter {
       $0.receiverID == nil || $0.receiverID == targetReceiver
     }
     let running = receiverJobs.filter { $0.state == "running" && $0.totalBytes > 0 }
-    guard !running.isEmpty else { return nil }
     var totalPartial = 0.0
     var primary: (filename: String, sent: UInt64, total: UInt64)?
-    for job in running {
-      let live = model.transferProgress[job.id]
-      let sent = live?.displayedBytes(confirmed: job.confirmedBytes, total: job.totalBytes)
-        ?? min(job.confirmedBytes, job.totalBytes)
-      totalPartial += min(1.0, max(0.0, Double(sent) / Double(job.totalBytes)))
-      if primary == nil || sent > (primary?.sent ?? 0) {
-        let name = job.asset.resources.first?.filename
-          ?? job.asset.metadata?["relative_path"].map { URL(fileURLWithPath: $0).lastPathComponent }
-          ?? job.asset.source_id
-        primary = (name, sent, job.totalBytes)
+    var isQueuedFallback = false
+    if !running.isEmpty {
+      for job in running {
+        let live = model.transferProgress[job.id]
+        let sent = live?.displayedBytes(confirmed: job.confirmedBytes, total: job.totalBytes)
+          ?? min(job.confirmedBytes, job.totalBytes)
+        totalPartial += min(1.0, max(0.0, Double(sent) / Double(job.totalBytes)))
+        if primary == nil || sent > (primary?.sent ?? 0) {
+          primary = (jobFilename(job), sent, job.totalBytes)
+        }
       }
+    } else if let queued = receiverJobs.first(where: { $0.state == "queued" && $0.totalBytes > 0 }) {
+      let sent = min(queued.confirmedBytes, queued.totalBytes)
+      primary = (jobFilename(queued), sent, queued.totalBytes)
+      isQueuedFallback = true
     }
     guard let primary else { return nil }
     let currentRemaining = primary.total > primary.sent ? primary.total - primary.sent : 0
@@ -182,7 +193,8 @@ struct MacHub: View {
       partialFraction: totalPartial,
       currentRemaining: currentRemaining,
       queueRemaining: queueRemaining,
-      remainingCount: remainingCount
+      remainingCount: remainingCount,
+      isQueuedFallback: isQueuedFallback
     )
   }
 
@@ -190,19 +202,38 @@ struct MacHub: View {
     let sentText = ByteCountFormatter.string(fromByteCount: Int64(clamping: active.sent), countStyle: .file)
     let totalText = ByteCountFormatter.string(fromByteCount: Int64(clamping: active.total), countStyle: .file)
     let percent = active.total > 0 ? Int((Double(active.sent) / Double(active.total) * 100.0).rounded()) : 0
-    // Current file row: filename · transfer speed · current file ETA.
-    var parts = [active.filename]
+    // Current file row: Uploading filename · transfer speed · current file ETA.
+    var parts = ["Uploading \(active.filename)"]
     if let speed = model.transferBytesPerSecond, speed >= 1024 {
       let speedText = TransferSpeedFormatter.speed(speed)
       if !speedText.isEmpty { parts.append(speedText) }
-      if active.currentRemaining > 0 {
+      if !active.isQueuedFallback && active.currentRemaining > 0 {
         let fileETA = TransferSpeedFormatter.eta(Double(active.currentRemaining) / speed)
         if !fileETA.isEmpty { parts.append("~\(fileETA) left") }
       }
+    } else if active.isQueuedFallback {
+      parts.append(totalText)
     } else {
       parts.append("\(sentText) / \(totalText) (\(percent)%)")
     }
     return parts.joined(separator: " · ")
+  }
+
+  private func liveActivityLine(active: ActiveTransferSummary?) -> String {
+    if let compression = folders.compressionActivityLine {
+      return compression
+    }
+    if let active {
+      return activeTransferLine(active)
+    }
+    let fallback = folders.betweenBatchesActivityLine
+    if let speed = model.transferBytesPerSecond, speed >= 1024 {
+      let speedText = TransferSpeedFormatter.speed(speed)
+      if !speedText.isEmpty {
+        return "\(fallback) · \(speedText)"
+      }
+    }
+    return fallback
   }
 
   /// Bytes of every not-yet-backed-up file in the active folder scope, minus
@@ -283,10 +314,7 @@ struct MacHub: View {
       let format = NSLocalizedString("hub_folder_delivered", comment: "")
       base = String(format: format, model.summary.received.formatted())
     }
-    if let active {
-      return Text(verbatim: "\(base)\n\(activeTransferLine(active))").monospacedDigit()
-    }
-    return Text(verbatim: base).monospacedDigit()
+    return Text(verbatim: "\(base)\n\(liveActivityLine(active: active))").monospacedDigit()
   }
 
   private func deliveryObservationRequest(_ status: BackupHubStatus) -> FolderDeliveryRequest? {

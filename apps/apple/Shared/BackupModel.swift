@@ -350,6 +350,7 @@ enum OriginalPreparationFailure {
   var exchangingDevice = false
   var lastDeviceExchange = Date.distantPast
   @Published var jobs: [BackupJob] = [] { didSet { updateHubBatch() } }
+  @Published var activeJobs: [BackupJob] = []
   @Published var message: String?
   @Published var paused = true { didSet { updateHubBatch() } }
   @Published private(set) var subscriptionAccessAllowed = true
@@ -766,6 +767,12 @@ enum OriginalPreparationFailure {
       let revisionData = try await Bridge.call(["op": "sender_revision"])
       let revision = try JSONDecoder().decode(Int64.self, from: revisionData)
       guard revision != queueRevision else { return }
+      if let pairing {
+        let data = try await Bridge.call([
+          "op": "backup_summary", "receiver_id": pairing.receiverID,
+        ])
+        summary = try JSONDecoder().decode(SenderSummary.self, from: data)
+      }
       var all: [BackupJob] = []
       var after: Int64 = 0
       repeat {
@@ -776,13 +783,31 @@ enum OriginalPreparationFailure {
         after = last.id
       } while all.count < jobsLimit
       hasMoreJobs = all.count >= jobsLimit
-      if jobs != all { jobs = all }
+      // Always fetch active jobs directly so large histories (>200 jobs) never hide
+      // currently running, queued, or waiting transfers from the hub or speed tracker.
+      var currentActive: [BackupJob] = []
       if let pairing {
-        let data = try await Bridge.call([
-          "op": "backup_summary", "receiver_id": pairing.receiverID,
-        ])
-        summary = try JSONDecoder().decode(SenderSummary.self, from: data)
+        let activeStates: [(String, Int)] = [
+          ("running", summary.running),
+          ("queued", summary.queued),
+          ("waiting", summary.waiting),
+        ]
+        for (state, count) in activeStates where count > 0 {
+          if let data = try? await Bridge.call([
+            "op": "jobs", "after": 0, "receiver_id": pairing.receiverID, "state": state,
+          ]), let page = try? JSONDecoder().decode([BackupJob].self, from: data) {
+            currentActive.append(contentsOf: page)
+          }
+        }
       }
+      if activeJobs != currentActive { activeJobs = currentActive }
+      if !currentActive.isEmpty {
+        var seen = Set(all.map(\.id))
+        for job in currentActive where seen.insert(job.id).inserted {
+          all.append(job)
+        }
+      }
+      if jobs != all { jobs = all }
       queueRevision = revision
       updateWaitingForNetwork()
       // Publication can finish after preparation and receipt; refresh the

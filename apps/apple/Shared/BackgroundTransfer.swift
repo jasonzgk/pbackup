@@ -63,16 +63,33 @@ final class BackgroundTransfer: NSObject, @preconcurrency URLSessionDataDelegate
   private var lastDecision: String?
   private var progressTracker = TaskProgressTracker()
   private var progressPublication: Task<Void, Never>?
+  private var speedExpiryTask: Task<Void, Never>?
   private func publishProgress() {
     guard progressPublication == nil else { return }
     progressPublication = Task {
-      try? await Task.sleep(nanoseconds: 150_000_000)
+      try? await Task.sleep(nanoseconds: 100_000_000)
       let jobs = progressTracker.jobs
       let activeModel = BackupEnvironment.activeModel()
       activeModel.transferProgress = jobs
       waitingForNetwork = !jobs.isEmpty && jobs.values.allSatisfy(\.waitingForNetwork)
       activeModel.waitingForNetwork = waitingForNetwork
-      activeModel.transferBytesPerSecond = (jobs.isEmpty || waitingForNetwork) ? nil : progressTracker.bytesPerSecond()
+      activeModel.transferBytesPerSecond = waitingForNetwork ? nil : progressTracker.bytesPerSecond()
+      if jobs.isEmpty {
+        if speedExpiryTask == nil && activeModel.transferBytesPerSecond != nil {
+          speedExpiryTask = Task {
+            try? await Task.sleep(nanoseconds: 6_200_000_000)
+            guard !Task.isCancelled else { return }
+            let currentModel = BackupEnvironment.activeModel()
+            if progressTracker.jobs.isEmpty {
+              currentModel.transferBytesPerSecond = progressTracker.bytesPerSecond()
+            }
+            speedExpiryTask = nil
+          }
+        }
+      } else {
+        speedExpiryTask?.cancel()
+        speedExpiryTask = nil
+      }
       progressPublication = nil
     }
   }
