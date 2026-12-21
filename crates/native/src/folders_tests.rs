@@ -957,3 +957,79 @@ fn enqueue_files_persists_capacity_deferred_drop_and_drains_after_reclaim() {
     assert_eq!(summary["queued"], json!(1));
 }
 
+
+#[cfg(target_os = "macos")]
+#[test]
+fn apfs_clonefile_staging_freezes_snapshot_and_matches_sha256() {
+    let root = std::env::temp_dir().join(format!(
+        "pbackup-clonefile-{}-{}",
+        std::process::id(),
+        NEXT.fetch_add(1, Ordering::Relaxed)
+    ));
+    fs::create_dir_all(&root).unwrap();
+    let src = root.join("IMG_0001.JPG");
+    let dst = root.join("0-IMG_0001.JPG");
+    let original: Vec<u8> = (0..200_000u32).map(|i| (i % 251) as u8).collect();
+    fs::write(&src, &original).unwrap();
+
+    // Same-volume APFS: the clone itself must succeed (not just the fallback).
+    assert!(try_clone_file(&src, &dst), "clonefile should succeed on APFS");
+    assert_eq!(fs::read(&dst).unwrap(), original);
+    assert_eq!(
+        digest_reader(File::open(&dst).unwrap()).unwrap(),
+        digest(&original)
+    );
+    // clonefile refuses an existing destination, and staging still works via copy.
+    assert!(!try_clone_file(&src, &dst));
+
+    // Editing the source in place after staging must not change the staged copy.
+    fs::write(&src, b"modified after staging").unwrap();
+    assert_eq!(fs::read(&dst).unwrap(), original);
+    assert_eq!(
+        digest_reader(File::open(&dst).unwrap()).unwrap(),
+        digest(&original)
+    );
+
+    // stage_file on a fresh destination produces identical bytes too.
+    let dst2 = root.join("1-IMG_0001.JPG");
+    fs::write(&src, &original).unwrap();
+    stage_file(&src, &dst2).unwrap();
+    assert_eq!(fs::read(&dst2).unwrap(), original);
+    let _ = fs::remove_dir_all(&root);
+}
+
+#[cfg(target_os = "macos")]
+#[test]
+fn cross_volume_staging_falls_back_to_regular_copy() {
+    // Optional: only runs when an external non-APFS volume is mounted.
+    let Some(volume) = ["/Volumes/EDILOCA_2TB"]
+        .iter()
+        .map(PathBuf::from)
+        .find(|v| v.is_dir() && fs::write(v.join(".pbackup-clone-probe"), b"x").is_ok())
+    else {
+        return;
+    };
+    let _ = fs::remove_file(volume.join(".pbackup-clone-probe"));
+    let ext = volume.join(format!(
+        ".pbackup-clone-test-{}-{}",
+        std::process::id(),
+        NEXT.fetch_add(1, Ordering::Relaxed)
+    ));
+    fs::create_dir_all(&ext).unwrap();
+    let local = std::env::temp_dir().join(format!(
+        "pbackup-clone-xvol-{}-{}",
+        std::process::id(),
+        NEXT.fetch_add(1, Ordering::Relaxed)
+    ));
+    fs::create_dir_all(&local).unwrap();
+    let src = ext.join("clip.MP4");
+    let bytes = b"external volume bytes".repeat(1000);
+    fs::write(&src, &bytes).unwrap();
+    let dst = local.join("0-clip.MP4");
+    assert!(!try_clone_file(&src, &dst), "cross-volume clonefile must fail");
+    assert!(!dst.exists());
+    stage_file(&src, &dst).unwrap();
+    assert_eq!(fs::read(&dst).unwrap(), bytes);
+    let _ = fs::remove_dir_all(&ext);
+    let _ = fs::remove_dir_all(&local);
+}

@@ -696,7 +696,32 @@ struct FolderDeliveryProgress: Decodable, Equatable {
     watches[id] = nil
     if actionMessages[id] != nil { actionMessages[id] = nil }
   }
+  /// Pipelined folder preparation: one tick prepares up to this many files so
+  /// the upload queue is refilled in batches instead of one file per loop.
+  private static let prepareBatchSize = 32
+  /// Keep up to this many jobs queued/running/waiting on the Mac before pausing
+  /// preparation. With a batch of 32, the next batch is prepared once the queue
+  /// drops below 64 (while ~32 items are still waiting), so uploads never stall
+  /// between batches. This only sizes the Mac-side queue; Pixel concurrency is
+  /// unchanged. Staging capacity limits still apply per file.
+  private static let queueWatermark = 64
+  private var lastTickPrepared = false
+
   @discardableResult private func tick() async -> Bool {
+    var any = false
+    var prepared = 0
+    while true {
+      lastTickPrepared = false
+      let worked = await tickOnce()
+      any = any || worked
+      guard lastTickPrepared else { break }
+      prepared += 1
+      if prepared >= Self.prepareBatchSize || Task.isCancelled { break }
+    }
+    return any
+  }
+
+  @discardableResult private func tickOnce() async -> Bool {
     guard backup.ready else { return false }
     var didWork = false
     if let id = scan {
@@ -792,7 +817,7 @@ struct FolderDeliveryProgress: Decodable, Equatable {
         return true
       }
       guard !backup.executionBlocked else { setPhase(source.id, "backup_paused"); return didWork }
-      guard backup.summary.queued + backup.summary.running + backup.summary.waiting < 16 else {
+      guard backup.summary.queued + backup.summary.running + backup.summary.waiting < Self.queueWatermark else {
         // The queue limit does not invalidate work already observed at the source.
         if !hasPendingPreparation(source.id) { setPhase(source.id, "folder_queue_wait") }
         return didWork
@@ -878,7 +903,7 @@ struct FolderDeliveryProgress: Decodable, Equatable {
       if latest.tripClock != nil || !(latest.tripLocations ?? [:]).isEmpty {
         command["trip_override"] = true
       }
-      _ = try await call(command); revision += 1
+      _ = try await call(command); revision += 1; lastTickPrepared = true
       await refreshCompressionStatus()
       clearIssue(source.id, primary.relative)
       if let paired = prepared.paired { clearIssue(source.id, paired) }

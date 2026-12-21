@@ -1131,7 +1131,7 @@ fn prepare_execute(
                 }
             } else {
                 let out_path = folder.join(format!("{i}-{orig_filename}"));
-                fs::copy(&path, &out_path)?;
+                stage_file(&path, &out_path)?;
                 (orig_filename, mime, out_path)
             };
 
@@ -1704,7 +1704,7 @@ fn enqueue_dropped_files(
                 }
             } else {
                 let out_path = folder.join(format!("0-{filename}"));
-                fs::copy(&path, &out_path)?;
+                stage_file(&path, &out_path)?;
                 (filename, mime.to_owned(), out_path)
             };
             require_access()?;
@@ -1776,6 +1776,53 @@ fn enqueue_dropped_files(
     summary.skipped_count = skipped_count;
     summary.pending_drop_count = pending_drops_for_receiver(&pending_file, receiver).len();
     Ok(summary)
+}
+
+
+/// Stage a source file into the export area. On macOS the same-volume APFS
+/// case uses a copy-on-write clonefile snapshot: it is effectively instant,
+/// writes no data blocks and shares storage with the source, while still
+/// freezing the staged bytes at that moment (later edits to the source do not
+/// change the staged copy). Any failure (cross-volume EXDEV for SD cards or
+/// external drives, ENOTSUP, EINVAL, ...) falls back transparently to the
+/// regular byte copy. The staged file keeps its logical length either way, so
+/// the staging cache budget accounting (directory_bytes over export_root)
+/// is unchanged.
+fn stage_file(src: &Path, dst: &Path) -> std::io::Result<u64> {
+    #[cfg(target_os = "macos")]
+    {
+        if try_clone_file(src, dst) {
+            return Ok(fs::metadata(dst)?.len());
+        }
+    }
+    fs::copy(src, dst)
+}
+
+#[cfg(target_os = "macos")]
+fn try_clone_file(src: &Path, dst: &Path) -> bool {
+    use std::ffi::CString;
+    use std::os::unix::ffi::OsStrExt;
+    extern "C" {
+        fn clonefile(
+            src: *const std::os::raw::c_char,
+            dst: *const std::os::raw::c_char,
+            flags: u32,
+        ) -> std::os::raw::c_int;
+    }
+    let (Ok(s), Ok(d)) = (
+        CString::new(src.as_os_str().as_bytes()),
+        CString::new(dst.as_os_str().as_bytes()),
+    ) else {
+        return false;
+    };
+    // clonefile fails with EEXIST when dst exists; staging names are fresh,
+    // so refuse rather than replace anything.
+    if fs::symlink_metadata(dst).is_ok() {
+        return false;
+    }
+    // flags = 0 follows a symlinked source exactly like fs::copy does.
+    let rc = unsafe { clonefile(s.as_ptr(), d.as_ptr(), 0) };
+    rc == 0 && fs::symlink_metadata(dst).map(|m| m.is_file()).unwrap_or(false)
 }
 
 #[cfg(test)]
