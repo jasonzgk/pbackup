@@ -67,6 +67,10 @@ cd apps/android
 ./gradlew assemblePbackupRelease
 ```
 
+## Companion: Pixel Power
+
+If you keep a rooted Pixel 1 (`sailfish`) plugged in 24/7 as a backup receiver, [Pixel Power](https://github.com/jasonzgk/pixel-power) helps keep it healthy. It holds the battery inside a 45%–55% charge window, pauses charging when the phone gets warm, and brings Wi-Fi back on its own after a silent drop.
+
 ## License & Attribution
 
 This project is licensed under the **PolyForm Noncommercial License 1.0.0** — see [LICENSE](LICENSE) for full terms.
