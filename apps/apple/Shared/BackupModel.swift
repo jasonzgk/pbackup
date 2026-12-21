@@ -521,6 +521,9 @@ enum OriginalPreparationFailure {
           if Self.canPoll {
             Task { await self.syncDeviceProfile() }
             await refresh()
+            // Keep the Pixel's live readings (temperature, free space, transfer
+            // block) current so the hub reflects the receiver's real state.
+            await refreshReceiverReadings()
             if !executionBlocked { _ = await canPrepareForReceiver() }
             await BackgroundTransfer.shared.kick()
             await discoverPhotos()

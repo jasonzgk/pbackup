@@ -269,10 +269,17 @@ struct MacHub: View {
     let jobs = model.jobs.filter { $0.receiverID == nil || $0.receiverID == model.pairing?.receiverID }
     let waiting = jobs.contains { ["waiting", "queued", "running"].contains($0.state) }
     guard waiting else { return nil }
-    var block = model.receiverReadings?.transfer_block
-    if block == nil {
+    let readings = model.receiverReadings
+    var block = readings?.transfer_block
+    // A present reading is authoritative: transfer_block == nil means the Pixel
+    // is accepting uploads right now. Only fall back to job errors when no
+    // reading is available (older receivers, or before the first reading).
+    if readings == nil {
       // Older receivers do not report the reason; infer it from job errors.
-      if jobs.contains(where: { $0.errorCode == "busy" && $0.state != "received" }) { block = "busy" }
+      // Queued jobs keep a stale "busy" code after the Pixel resumes, so never
+      // infer "busy" while transfers are actively running.
+      let uploading = jobs.contains { $0.state == "running" }
+      if !uploading, jobs.contains(where: { $0.errorCode == "busy" && $0.state != "received" }) { block = "busy" }
       else if jobs.contains(where: { $0.errorCode == "low_space" && $0.state != "received" }) { block = "storage" }
     }
     switch block {
